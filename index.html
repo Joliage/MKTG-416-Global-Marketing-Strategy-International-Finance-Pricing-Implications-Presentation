@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MKTG 416 · Ch.12 International Finance &amp; Pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFBF9;
+  --surface:#FFFFFF;
+  --ink:#1A1714;
+  --ink-soft:#6A625A;
+  --ink-faint:#A49C92;
+  --red:#D03D33;
+  --red-deep:#9E2A23;
+  --red-wash:#FBEAE8;
+  --red-line:#F0C9C5;
+  --line:#E7E1DB;
+  --line-soft:#F0ECE7;
+  --graphite:#2E2925;
+  --gold:#B6863C;
+  --good:#3E7C5A;
+  --shadow:0 1px 2px rgba(26,23,20,.04),0 8px 28px rgba(26,23,20,.07);
+  --shadow-lg:0 2px 6px rgba(26,23,20,.06),0 20px 60px rgba(26,23,20,.13);
+  --display:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"Space Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+
+/* ===== DECK & SLIDE ENGINE ===== */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,5.2vw,96px);
+  opacity:0;visibility:hidden;
+  transform:translateY(14px) scale(.994);
+  transition:opacity .42s ease,transform .42s ease,visibility .42s;
+  overflow-y:auto;overflow-x:hidden;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide__inner{width:100%;max-width:1180px;margin:0 auto}
+
+/* eyebrow / structural labels */
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:11.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+  margin-bottom:26px;
+}
+.eyebrow .tick{height:1px;width:34px;background:var(--red);opacity:.5;flex:none}
+.eyebrow .lo{color:var(--ink-faint);font-weight:400;letter-spacing:.14em}
+
+/* typography scale */
+h1.title{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,82px);line-height:.98;letter-spacing:-.025em}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(27px,3.9vw,52px);line-height:1.04;letter-spacing:-.02em;margin-bottom:18px}
+h3{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.2;letter-spacing:-.01em}
+p{font-size:clamp(15px,1.25vw,18.5px);line-height:1.62;color:var(--ink-soft);max-width:74ch}
+p.lead{font-size:clamp(17px,1.55vw,22px);color:var(--ink);line-height:1.55}
+strong{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--red);font-weight:500}
+.mono{font-family:var(--mono);font-feature-settings:"tnum" 1}
+.dim{color:var(--ink-faint)}
+a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-line)}
+
+/* generic layout helpers */
+.stack>*+*{margin-top:18px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,64px);align-items:center}
+.split--wide{grid-template-columns:.8fr 1.2fr}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h3{margin-bottom:8px}
+.card p{font-size:15.5px;line-height:1.55}
+.card--accent{border-color:var(--red-line);background:linear-gradient(180deg,#fff, #FFFCFB)}
+.card--accent::before{content:"";display:block;width:30px;height:3px;background:var(--red);border-radius:3px;margin-bottom:14px}
+.card .k{font-family:var(--mono);color:var(--red);font-weight:700;font-size:13px;letter-spacing:.04em}
+
+/* numbered feature list */
+.feat{display:grid;gap:14px}
+.feat .row{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.feat .row:first-child{border-top:none}
+.feat .idx{font-family:var(--mono);font-weight:700;color:var(--red);font-size:15px;padding-top:2px}
+.feat .row h3{margin-bottom:3px;font-size:18px}
+.feat .row p{font-size:15px;line-height:1.5;margin:0}
+
+/* term/glossary chips */
+.term{display:inline-flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:8px;padding:11px 15px}
+.term b{font-family:var(--display);font-size:15px;color:var(--ink)}
+.term span{font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+.termgrid{display:grid;gap:12px}
+
+/* stat / big figure */
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat .num{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.4vw,58px);line-height:1;color:var(--red);letter-spacing:-.01em}
+.stat .lab{font-size:13.5px;color:var(--ink-soft);max-width:30ch}
+
+/* pills */
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);background:var(--red-wash);border:1px solid var(--red-line);padding:5px 11px;border-radius:100px}
+.pill--ink{color:var(--ink);background:var(--line-soft);border-color:var(--line)}
+
+/* data table */
+.dtable{width:100%;border-collapse:collapse;font-size:15px}
+.dtable th{text-align:left;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:10px 14px;border-bottom:1.5px solid var(--ink)}
+.dtable td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+.dtable td:first-child{color:var(--ink);font-weight:500}
+.dtable .num{font-family:var(--mono);color:var(--red);font-weight:700;text-align:right}
+.dtable tr:last-child td{border-bottom:none}
+
+/* callout */
+.callout{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--red-wash);border:1px solid var(--red-line);border-radius:12px;padding:18px 22px}
+.callout .mark{font-family:var(--display);font-weight:700;color:var(--red);font-size:22px;line-height:1}
+.callout p{color:var(--ink);font-size:15.5px;margin:0;max-width:none}
+.callout b{color:var(--red-deep)}
+
+/* quote */
+.quote{font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,38px);line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.quote .q{color:var(--red)}
+.quote+.cite{margin-top:22px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase}
+
+/* ===== SECTION DIVIDER SLIDES ===== */
+.slide--divider{background:var(--red);color:#fff;justify-content:center}
+.slide--divider .deco{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.slide--divider .eyebrow{color:#fff}
+.slide--divider .eyebrow .tick{background:#fff;opacity:.7}
+.slide--divider .eyebrow .lo{color:rgba(255,255,255,.7)}
+.slide--divider .secnum{font-family:var(--mono);font-weight:700;font-size:clamp(60px,13vw,150px);line-height:.85;color:rgba(255,255,255,.92);letter-spacing:-.03em}
+.slide--divider h2{color:#fff;font-size:clamp(30px,5.4vw,68px);margin-top:6px;max-width:18ch}
+.slide--divider p{color:rgba(255,255,255,.86);max-width:60ch;margin-top:18px;font-size:clamp(16px,1.5vw,20px)}
+.slide--divider .topics{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.slide--divider .topics span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:100px;padding:6px 14px}
+
+/* ===== TITLE SLIDE ===== */
+.slide--title{background:var(--paper);position:relative;overflow:hidden}
+.slide--title .deco{position:absolute;right:-6%;top:-12%;width:62%;opacity:.9;pointer-events:none}
+.title-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.title-meta .pill{font-size:12px;padding:7px 14px}
+.title-sub{font-size:clamp(16px,1.7vw,21px);color:var(--ink-soft);margin-top:22px;max-width:60ch;line-height:1.5}
+.byline{margin-top:40px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;color:var(--ink-faint)}
+.byline b{color:var(--red)}
+.ratebar{display:flex;gap:0;margin-top:42px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);max-width:680px;box-shadow:var(--shadow)}
+.ratebar .cell{flex:1;padding:13px 16px;border-right:1px solid var(--line)}
+.ratebar .cell:last-child{border-right:none}
+.ratebar .pair{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.05em}
+.ratebar .val{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);margin-top:3px}
+.ratebar .val .up{color:var(--good);font-size:12px}
+.ratebar .val .dn{color:var(--red);font-size:12px}
+
+/* ===== INTERACTIVE TOOL ===== */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+.tool__bar{display:flex;align-items:center;gap:12px;padding:14px 22px;background:linear-gradient(180deg,#fff,#FFFCFB);border-bottom:1px solid var(--line)}
+.tool__bar .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--red-wash)}
+.tool__bar .name{font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.tool__bar .live{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--good);display:flex;align-items:center;gap:6px}
+.tool__bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.tool__body{display:grid;grid-template-columns:1fr 1.15fr;gap:0}
+.tool__controls{padding:24px 26px;border-right:1px solid var(--line);background:#FFFDFC}
+.tool__output{padding:24px 26px;min-width:0}
+.tool__help{font-size:13.5px;color:var(--ink-soft);line-height:1.5;background:var(--red-wash);border:1px solid var(--red-line);border-radius:10px;padding:12px 15px;margin-bottom:20px}
+.tool__help b{color:var(--red-deep)}
+
+/* controls */
+.ctrl{margin-bottom:20px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:9px}
+.ctrl label .v{font-family:var(--mono);font-weight:700;color:var(--red);font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 5px rgba(208,61,51,.5);cursor:pointer;transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.18)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 5px rgba(208,61,51,.5);cursor:pointer}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--red-wash)}
+input[type=number],select{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;outline:none}
+input[type=number]:focus,select:focus{border-color:var(--red)}
+select{cursor:pointer}
+
+/* segmented toggle */
+.seg{display:inline-flex;background:var(--line-soft);border:1px solid var(--line);border-radius:10px;padding:4px;gap:3px}
+.seg button{font-family:var(--body);font-size:13.5px;font-weight:600;color:var(--ink-soft);background:transparent;border:none;border-radius:7px;padding:8px 16px;cursor:pointer;transition:all .14s}
+.seg button.on{background:var(--red);color:#fff;box-shadow:0 1px 4px rgba(208,61,51,.4)}
+
+/* buttons */
+.btn{font-family:var(--body);font-size:14px;font-weight:600;color:#fff;background:var(--red);border:none;border-radius:9px;padding:11px 18px;cursor:pointer;transition:all .14s;box-shadow:0 1px 4px rgba(208,61,51,.35)}
+.btn:hover{background:var(--red-deep)}
+.btn:active{transform:translateY(1px)}
+.btn--ghost{background:transparent;color:var(--red);border:1.5px solid var(--red-line);box-shadow:none}
+.btn--ghost:hover{background:var(--red-wash)}
+.btn--ink{background:var(--graphite);box-shadow:none}
+.btn--ink:hover{background:#000}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+/* readouts */
+.readout{display:flex;flex-direction:column;gap:3px;margin-bottom:18px}
+.readout .lab{font-size:12px;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-faint)}
+.readout .big{font-family:var(--mono);font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1;color:var(--red);letter-spacing:-.01em}
+.readout .big.ink{color:var(--ink)}
+.readout .big.good{color:var(--good)}
+.readout .sub{font-size:13px;color:var(--ink-soft)}
+.minirow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.mini{background:#FFFDFC;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mini .l{font-size:11.5px;font-family:var(--mono);letter-spacing:.04em;color:var(--ink-faint);text-transform:uppercase}
+.mini .n{font-family:var(--mono);font-weight:700;font-size:19px;color:var(--ink);margin-top:4px}
+.mini .n.red{color:var(--red)}
+.mini .n.good{color:var(--good)}
+
+.verdict{font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--line-soft);border-radius:10px;padding:14px 16px;border-left:3px solid var(--red)}
+.verdict b{color:var(--red-deep)}
+.verdict.pos{border-left-color:var(--good)}
+.verdict.pos b{color:var(--good)}
+
+/* svg charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono);fill:var(--ink-soft)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono)}
+.legend i{width:14px;height:3px;border-radius:3px;display:inline-block}
+
+canvas{display:block;width:100%;border-radius:10px}
+
+/* meter */
+.meter{height:9px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .2s,background .2s}
+
+/* ===== NAV CHROME ===== */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:50;transition:width .42s ease;box-shadow:0 0 8px rgba(208,61,51,.4)}
+.nav{position:fixed;bottom:20px;right:24px;display:flex;align-items:center;gap:10px;z-index:50}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.86);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;box-shadow:var(--shadow)}
+.nav button:hover{border-color:var(--red);color:var(--red)}
+.nav button:disabled{opacity:.32;cursor:default;border-color:var(--line);color:var(--ink)}
+.nav button svg{width:18px;height:18px}
+.counter{position:fixed;bottom:30px;left:24px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink-faint);z-index:50;background:rgba(252,251,249,.7);backdrop-filter:blur(6px);padding:5px 10px;border-radius:7px}
+.counter b{color:var(--red)}
+.brandtag{position:fixed;top:18px;left:24px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-faint);z-index:50;text-transform:uppercase}
+.brandtag b{color:var(--red)}
+.hint{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint);z-index:49;display:flex;gap:8px;align-items:center;opacity:1;transition:opacity .5s}
+.hint kbd{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 7px;font-size:11px;color:var(--ink)}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:900px){
+  .split,.split--wide{grid-template-columns:1fr;gap:26px}
+  .tool__body{grid-template-columns:1fr}
+  .tool__controls{border-right:none;border-bottom:1px solid var(--line)}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .minirow{grid-template-columns:1fr 1fr}
+  .hint{display:none}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .ratebar{flex-wrap:wrap}
+  .ratebar .cell{flex:1 1 45%}
+  .slide{padding:24px 20px 80px}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide{transition:opacity .2s}
+  *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="brandtag"><b>MKTG&nbsp;416</b> · GLOBAL MARKETING STRATEGY</div>
+<div class="deck" id="deck">
+<!-- ===== 1 · TITLE ===== -->
+<section class="slide slide--title">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 72% 36%, transparent 0 11px, var(--red-line) 11px 12.5px);-webkit-mask:radial-gradient(circle at 72% 36%, #000, transparent 60%);mask:radial-gradient(circle at 72% 36%, #000, transparent 60%)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>MKTG&nbsp;416 · Global Marketing Strategy<span class="lo">Live Demo</span></div>
+    <h1 class="title">International Finance<br>&amp; Pricing <span style="color:var(--red)">Implications</span></h1>
+    <p class="title-sub">Chapter&nbsp;12 of <em>International Marketing</em> (Baack &amp; Baack), built around the LVMH &amp; Louis&nbsp;Vuitton case — with eleven tools you can run live, right here in the slides.</p>
+    <div class="ratebar">
+      <div class="cell"><div class="pair">EUR / USD</div><div class="val">1.10 <span class="up">&#9650;</span></div></div>
+      <div class="cell"><div class="pair">USD / JPY</div><div class="val">150 <span class="dn">&#9660;</span></div></div>
+      <div class="cell"><div class="pair">GBP / USD</div><div class="val">1.27 <span class="up">&#9650;</span></div></div>
+      <div class="cell"><div class="pair">CASE · EUR/USD 2008</div><div class="val">1.50 &rarr; 1.25</div></div>
+    </div>
+    <div class="byline">Use &larr; / &rarr; to move &nbsp;·&nbsp; Tap any control to explore</div>
+  </div>
+</section>
+
+<!-- ===== 2 · AGENDA ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>What's inside</div>
+    <h2>One chapter, one case, eleven things you can actually run.</h2>
+    <p class="lead" style="margin-bottom:30px">Most finance decks ask you to take the math on faith. This one lets you move the sliders and watch revenue, demand, and currency values respond in real time.</p>
+    <div class="grid g3">
+      <div class="card card--accent"><div class="k">PART A</div><h3>The whole of Chapter&nbsp;12</h3><p>Money, currency, exchange rates, inflation, interest, PPP, exchange regimes, hedging, funding, and the marketing mix.</p></div>
+      <div class="card card--accent"><div class="k">PART B</div><h3>The Louis&nbsp;Vuitton case</h3><p>Why a 10% price cut can still raise revenue, and why raising prices made Vuitton <em>more</em> popular.</p></div>
+      <div class="card card--accent"><div class="k">PART C</div><h3>11 live demos</h3><p>Currency converter, the LVMH revenue model, a demand-curve simulator, a peg-breaking market, a hedging tool, and more.</p></div>
+    </div>
+    <div class="callout" style="margin-top:26px"><span class="mark">&#9656;</span><p>Look for the <b>red dot + "LIVE"</b> badge on a slide — that's a working tool. No coding, no setup. Just drag, type, and read the result.</p></div>
+  </div>
+</section>
+
+<!-- ===== 3 · LEARNING OBJECTIVES ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Chapter 12 · Learning objectives</div>
+    <h2>Five questions this chapter answers.</h2>
+    <div class="feat" style="margin-top:24px">
+      <div class="row"><div class="idx">LO1</div><div><h3>How do currencies and currency exchange affect international business and marketing?</h3><p>Money, hard vs soft currency, exchange rates, and quotes.</p></div></div>
+      <div class="row"><div class="idx">LO2</div><div><h3>What factors move currencies in the marketplace?</h3><p>Transactions, trade, inflation, and interest rates.</p></div></div>
+      <div class="row"><div class="idx">LO3</div><div><h3>How do the law of one price and purchasing power parity shape pricing?</h3><p>Why identical goods carry different prices across borders.</p></div></div>
+      <div class="row"><div class="idx">LO4</div><div><h3>How do governments influence international finance?</h3><p>Floating vs fixed regimes, central banks, and global institutions.</p></div></div>
+      <div class="row"><div class="idx">LO5</div><div><h3>How does international finance connect to the marketing mix?</h3><p>Effects on markets, product, price, place, and promotion.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 · HOW TO USE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Before we start · A 20-second guide</div>
+    <h2>The tools are made for everyone — including non-techies.</h2>
+    <div class="split" style="margin-top:18px">
+      <div class="stack">
+        <div class="card"><h3>1 · Drag the sliders</h3><p>Each red knob changes one number — a price, a rate, an inflation level. The result updates instantly.</p></div>
+        <div class="card"><h3>2 · Read the big red figure</h3><p>The large monospace number is the headline answer. A plain-English sentence underneath explains what it means.</p></div>
+        <div class="card"><h3>3 · Watch the chart move</h3><p>Bars and lines redraw as you go, so you can <em>see</em> the relationship, not just compute it.</p></div>
+      </div>
+      <div class="tool" aria-hidden="true">
+        <div class="tool__bar"><span class="dot"></span><span class="name">Sample tool</span><span class="live">LIVE</span></div>
+        <div style="padding:24px 26px">
+          <div class="ctrl"><label>This is a control <span class="v">42%</span></label><input type="range" min="0" max="100" value="42" oninput="this.previousElementSibling.querySelector('.v').textContent=this.value+'%'"></div>
+          <div class="readout"><span class="lab">This is the answer</span><span class="big">€ 5,760</span><span class="sub">and this line tells you why it matters</span></div>
+          <div class="verdict pos">Plain-English takeaways appear in a box like this one.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5 · DIVIDER 01 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 86% 50%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 01<span class="lo">Learning Objective 1</span></div>
+    <div class="secnum">01</div>
+    <h2>Money &amp; Currency</h2>
+    <p>Everything in international marketing rests on a unit of value that two parties agree to accept. Before exchange rates, we have to ask what money even is.</p>
+    <div class="topics"><span>Properties of money</span><span>Currency &amp; symbols</span><span>Hard vs soft</span><span>Cryptocurrency</span></div>
+  </div>
+</section>
+
+<!-- ===== 6 · WHAT IS MONEY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Money &amp; Currency<span class="lo">LO1</span></div>
+    <h2>Before exchange rates, a simpler question: what is money?</h2>
+    <p class="lead" style="margin-bottom:28px">Money is the unit of value people agree to accept as payment — the thing that makes exchange possible. Over history it has been salt, stones, seashells, and beads before it became bills, coins, and clicks on a screen.</p>
+    <div class="grid g3">
+      <div class="card card--accent"><div class="k">PURPOSE 1</div><h3>Measure of value</h3><p>A common yardstick that lets us put a price on very different things and compare them.</p></div>
+      <div class="card card--accent"><div class="k">PURPOSE 2</div><h3>Medium of exchange</h3><p>Something both sides accept, so we don't have to barter goods directly for goods.</p></div>
+      <div class="card card--accent"><div class="k">PURPOSE 3</div><h3>Store of savings</h3><p>Value you can hold now and spend later, carrying purchasing power across time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 · FIVE PROPERTIES ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Table 12.2 · Properties of money<span class="lo">LO1</span></div>
+    <h2>For something to work as money, it needs five traits.</h2>
+    <div class="feat" style="margin-top:20px">
+      <div class="row"><div class="idx">01</div><div><h3>Acceptability</h3><p>A group of people accept it as payment — without that, it is just an object.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Scarcity</h3><p>Limited supply gives it value; if everyone could make unlimited money, it would be worth nothing.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Durability</h3><p>It does not spoil or fall apart, so it holds value over time.</p></div></div>
+      <div class="row"><div class="idx">04</div><div><h3>Divisibility</h3><p>It splits into smaller units, so you can pay exact amounts.</p></div></div>
+      <div class="row"><div class="idx">05</div><div><h3>Portability</h3><p>It is small enough to carry, so value can travel with you.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 · CURRENCY & SYMBOLS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Table 12.3 · Currency &amp; symbols<span class="lo">LO1</span></div>
+    <h2>Currency is the specific form money takes in a country or region.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>Currencies change over time — reunified Germany used the deutsche mark, then the euro. Symbols carry history too: the <em>$</em> sign marks both the U.S. dollar and the Mexican peso, sharing a common root with the old Spanish peso.</p>
+        <div class="callout"><span class="mark">▸</span><p>Some claim Mexico used the <b>$</b> symbol before the United States did.</p></div>
+      </div>
+      <table class="dtable">
+        <thead><tr><th>Economy</th><th>Currency</th><th style="text-align:right">Symbol</th></tr></thead>
+        <tbody>
+          <tr><td>China</td><td>renminbi / yuan</td><td class="num">¥</td></tr>
+          <tr><td>United States</td><td>dollar</td><td class="num">$</td></tr>
+          <tr><td>India</td><td>rupee</td><td class="num">₹</td></tr>
+          <tr><td>Japan</td><td>yen</td><td class="num">¥</td></tr>
+          <tr><td>Germany</td><td>euro</td><td class="num">€</td></tr>
+          <tr><td>Russia</td><td>ruble</td><td class="num">руб</td></tr>
+          <tr><td>Brazil</td><td>real</td><td class="num">R$</td></tr>
+          <tr><td>United Kingdom</td><td>pound</td><td class="num">£</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9 · HARD vs SOFT ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Hard vs soft currency<span class="lo">LO1</span></div>
+    <h2>Some currencies travel the world. Others barely leave home.</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card card--accent">
+        <div class="k">HARD · CONVERTIBLE</div>
+        <h3>Exchangeable worldwide</h3>
+        <p style="margin-top:8px">Euros, riyals, yen, and dollars trade at set rates in financial centers like <strong>Paris, London, and Tokyo</strong>. Stable and convertible, they let marketers price coupons, ad time, and distribution with confidence.</p>
+      </div>
+      <div class="card">
+        <div class="k" style="color:var(--ink-soft)">SOFT · LIMITED</div>
+        <h3>Stuck inside its borders</h3>
+        <p style="margin-top:8px">Unstable and not traded at major centers, a soft currency works for local purchases but has little use abroad. Common in less-developed nations — <strong>Zimbabwe</strong> is the classic example — its swings force finance teams to work harder to manage risk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 · CRYPTOCURRENCY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Cryptocurrency<span class="lo">LO1</span></div>
+    <h2>A newer kind of money that lives only in cyberspace.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>Cryptocurrencies are a purely digital form of exchange. <em>Bitcoin</em> is the most used and well known, alongside Ethereum and Primecoin — among roughly <strong>550</strong> in circulation at the time of writing.</p>
+        <p>Countries and banks still struggle to regulate them. There is talk of crypto someday replacing national currencies, but for now the technology — and the cryptography protecting it — remains an intriguing new phenomenon.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">~550</span><span class="lab">cryptocurrencies in circulation</span></div>
+        <div class="stat"><span class="num">#1</span><span class="lab">Bitcoin — most used and recognized</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 · TOOL 1 · CONVERTER ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 1 · Currency converter<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Direct vs indirect — two ways to read one rate.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">EUR → USD Converter</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> type an amount in euros, then drag the rate. Watch the dollar total and both quote styles update instantly.</div>
+          <div class="ctrl"><label>Amount in euros</label><input type="number" id="cvAmt" value="5000" min="0" step="100"></div>
+          <div class="ctrl"><label>Exchange rate <span class="v" id="cvRateV">€1 = $1.10</span></label><input type="range" id="cvRate" min="0.90" max="1.60" step="0.01" value="1.10"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Converted to dollars</span><span class="big" id="cvResult">$5,500.00</span><span class="sub" id="cvResSub">for €5,000 at this rate</span></div>
+          <div class="minirow">
+            <div class="mini"><div class="l">Direct quote</div><div class="n" id="cvDirect">1 EUR = $1.1000</div></div>
+            <div class="mini"><div class="l">Indirect quote</div><div class="n" id="cvIndirect">$1 = €0.9091</div></div>
+          </div>
+          <div class="verdict"><b>Direct</b> states the home-currency price of one foreign unit; <b>indirect</b> states the value of the foreign currency. Eurozone, Australia, and New Zealand quote the indirect way.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12 · DIVIDER 02 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 14% 50%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 02<span class="lo">Learning Objective 1</span></div>
+    <div class="secnum">02</div>
+    <h2>International Finance &amp; Capital Markets</h2>
+    <p>To operate abroad, companies need two things: a way to exchange currency, and access to funds. That second piece — raising capital — starts in the capital markets.</p>
+    <div class="topics"><span>Who's involved</span><span>Capital markets</span><span>Debt vs equity</span></div>
+  </div>
+</section>
+
+<!-- ===== 13 · FINANCE ACTORS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>International finance<span class="lo">LO1</span></div>
+    <h2>Six kinds of players move money across borders.</h2>
+    <p class="lead" style="margin-bottom:26px"><em>International finance</em> is the study of currency exchange, investments, and how those processes shape business activity.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Governments</h3><p>Set policy and back their own currencies.</p></div>
+      <div class="card"><h3>International organizations</h3><p>Bodies like the IMF that coordinate stability.</p></div>
+      <div class="card"><h3>Commercial banks</h3><p>Execute exchanges and finance trade.</p></div>
+      <div class="card"><h3>Central banks</h3><p>Control money supply and intervene in markets.</p></div>
+      <div class="card"><h3>Corporations</h3><p>Large and small firms transacting globally.</p></div>
+      <div class="card"><h3>Individuals</h3><p>Consumers and travelers exchanging value.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 14 · DEBT vs EQUITY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Capital markets<span class="lo">LO1</span></div>
+    <h2>Companies raise money two ways.</h2>
+    <p style="margin-bottom:22px">A <em>capital market</em> is any place — online or physical — where businesses raise funds for entering markets, building plants, or running R&amp;D.</p>
+    <div class="grid g2">
+      <div class="card card--accent">
+        <div class="k">DEBT</div>
+        <h3>Borrow and repay</h3>
+        <p style="margin-top:8px">Loans and bonds that must be paid back with interest. In Muslim countries, where religious law forbids interest, lenders charge <strong>fees</strong> instead.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">EQUITY</div>
+        <h3>Sell ownership</h3>
+        <p style="margin-top:8px">Give up a share of the company — usually stock — in return for investment. No repayment, but you hand over a piece of control.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:24px"><span class="mark">▸</span><p>A regional habit: <b>European firms lean toward debt</b>, while <b>U.S. firms lean toward equity</b>.</p></div>
+  </div>
+</section>
+
+<!-- ===== 15 · DIVIDER 03 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 86% 30%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 03<span class="lo">Learning Objective 1</span></div>
+    <div class="secnum">03</div>
+    <h2>The Nature of Currency Exchange</h2>
+    <p>An exchange rate is simply the price of one currency in terms of another. How we quote it — and how we measure its change — is where marketers earn their keep.</p>
+    <div class="topics"><span>Exchange &amp; spot rates</span><span>Direct vs indirect</span><span>Percentage change</span></div>
+  </div>
+</section>
+<!-- ===== 16 · NATURE OF EXCHANGE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Exchange &amp; spot rates<span class="lo">LO1</span></div>
+    <h2>An exchange rate is the price of one currency in another.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>Picture a German marketer buying a 30-second BBC ad. The price is in <strong>pounds</strong>, but the firm holds <strong>euros</strong> — so it must exchange euros for pounds to pay. At the time, 1 euro is worth about <em>85 pence</em>.</p>
+        <p>A <em>spot rate</em> settles within two days. Tourists usually pay the spot rate <strong>plus a small premium</strong> for the agency doing the exchange.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">85p</span><span class="lab">≈ value of 1 euro in pence</span></div>
+        <div class="stat"><span class="num">2 days</span><span class="lab">spot-rate settlement window</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 17 · DIRECT vs INDIRECT (yen) ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Direct vs indirect quotes<span class="lo">LO1</span></div>
+    <h2>The yen shows why quote style matters.</h2>
+    <p style="margin-bottom:22px">When currencies differ wildly in value, raw rates can mislead. A kilo of rice in Japan costs ~225 yen — not because rice is dear, but because a single yen is worth far less than a dollar or euro.</p>
+    <div class="grid g2">
+      <div class="card card--accent"><div class="k">DIRECT QUOTE</div><h3 class="mono" style="color:var(--red)">112 yen = €1</h3><p style="margin-top:8px">Home-currency price of one foreign unit. It takes about 112 yen to buy one euro.</p></div>
+      <div class="card card--accent"><div class="k">INDIRECT QUOTE</div><h3 class="mono" style="color:var(--red)">1 yen = €0.0089</h3><p style="margin-top:8px">Value of the foreign currency. One yen is not even worth a single euro "penny."</p></div>
+    </div>
+    <div class="callout" style="margin-top:22px"><span class="mark">▸</span><p>Direct quotes are most common, but the <b>eurozone, Australia, and New Zealand</b> quote indirectly.</p></div>
+  </div>
+</section>
+
+<!-- ===== 18 · COMPUTING % CHANGE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Figure 12.1 · Percentage change<span class="lo">LO1</span></div>
+    <h2>Two formulas, one answer.</h2>
+    <p style="margin-bottom:24px">Whether you quote a rate directly or indirectly, the percentage change comes out the same. Take the pound moving from 1.17 to 1.02 euro:</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="k">DIRECT</div>
+        <p class="mono" style="font-size:17px;color:var(--ink);margin:10px 0">(ending − beginning) ÷ beginning</p>
+        <p class="mono" style="font-size:15px">(1.02 − 1.17) ÷ 1.17 = <b style="color:var(--red)">−13%</b></p>
+      </div>
+      <div class="card">
+        <div class="k">INDIRECT</div>
+        <p class="mono" style="font-size:17px;color:var(--ink);margin:10px 0">(beginning − ending) ÷ ending</p>
+        <p class="mono" style="font-size:15px">(85 − 98) ÷ 98 = <b style="color:var(--red)">−13%</b></p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px"><span class="mark">▸</span><p>If the euro loses 13% against the pound, the pound is worth <b>13% more</b> in euros. Same move, mirror image.</p></div>
+  </div>
+</section>
+
+<!-- ===== 19 · TOOL 2 · % CHANGE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 2 · Percentage-change calculator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Type two rates, see the move both ways.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Rate Change Calculator</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> these start at the textbook's pound example (1.17 → 1.02). Change either number and watch the percentage and the bars react.</div>
+          <div class="ctrl"><label>Beginning rate</label><input type="number" id="pcBeg" value="1.17" step="0.01"></div>
+          <div class="ctrl"><label>Ending rate</label><input type="number" id="pcEnd" value="1.02" step="0.01"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Percentage change</span><span class="big" id="pcOut">−12.8%</span><span class="sub">positive = stronger, negative = weaker</span></div>
+          <div id="pcBars" style="margin-bottom:16px"></div>
+          <div class="verdict" id="pcWord"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 20 · DIVIDER · CASE ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 50% 50%, transparent 0 18px, #fff 18px 19.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Case study<span class="lo">Chapter 12</span></div>
+    <div class="secnum">CASE</div>
+    <h2>LVMH &amp; Louis Vuitton</h2>
+    <p>"We are here to sell dreams." Now we put the chapter to work on a real brand — and answer the two questions from class with a tool you can run.</p>
+    <div class="topics"><span>The empire</span><span>Q1 · the tweed suit</span><span>Q2 · the demand curve</span></div>
+  </div>
+</section>
+
+<!-- ===== 21 · LVMH CONTEXT ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>The empire<span class="lo">Case</span></div>
+    <h2>The world's largest luxury marketer.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>Under chairman <strong>Bernard Arnault</strong> — "the pope of high fashion" — LVMH assembled 60+ brands. The portfolio strategy spreads risk across fashion cycles, cuts costs through shared sourcing, and strengthens bargaining power for retail leases and advertising.</p>
+        <div class="quote" style="font-size:clamp(18px,2.2vw,26px)"><span class="q">"</span>We are here to sell dreams.<span class="q">"</span></div>
+        <div class="cite">— Bernard Arnault, chairman, LVMH</div>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">$28B</span><span class="lab">2010 sales (€20.3 billion)</span></div>
+        <div class="stat"><span class="num">60+</span><span class="lab">brands under one roof</span></div>
+        <div class="stat"><span class="num">160 yrs</span><span class="lab">age of the Louis Vuitton brand</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 22 · REVENUE BREAKDOWN ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Where the money comes from<span class="lo">Case</span></div>
+    <h2>Five business units — and one brand that carries the profit.</h2>
+    <div class="split" style="margin-top:12px">
+      <table class="dtable">
+        <thead><tr><th>Operating unit</th><th style="text-align:right">Net sales</th></tr></thead>
+        <tbody>
+          <tr><td>Fashion &amp; leather goods</td><td class="num">35%</td></tr>
+          <tr><td>Selective retailing (DFS, Sephora)</td><td class="num">27%</td></tr>
+          <tr><td>Wine &amp; spirits</td><td class="num">15%</td></tr>
+          <tr><td>Perfume &amp; cosmetics</td><td class="num">13%</td></tr>
+          <tr><td>Watches &amp; jewelry</td><td class="num">10%</td></tr>
+        </tbody>
+      </table>
+      <div class="stack">
+        <div class="callout"><span class="mark">▸</span><p>The <b>Louis Vuitton brand alone</b> accounts for about <b>60%</b> of LVMH's Vuitton-related operating profit.</p></div>
+        <p>That margin attracts counterfeiters — LVMH spends roughly <strong>$10M a year</strong> fighting them. In Asia, weak-yen demand swings push executives to <strong>raise</strong> prices, protecting the perception of exclusivity that luxury depends on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 23 · CASE Q1 SETUP ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Case Question 1<span class="lo">The $8,000 suit</span></div>
+    <h2>A discount during a currency swing.</h2>
+    <p class="lead" style="margin-bottom:26px">In March 2008 the rate was <strong>€1 = $1.50</strong>. By November the dollar had strengthened to <strong>€1 = $1.25</strong>. A European luxury marketer cuts the price of an <strong>$8,000</strong> tweed suit by <strong>10%</strong> for the holidays. <em>How are revenues affected once dollar prices are converted to euros?</em></p>
+    <div class="minirow" style="max-width:560px">
+      <div class="mini"><div class="l">March rate</div><div class="n">€1 = $1.50</div></div>
+      <div class="mini"><div class="l">November rate</div><div class="n red">€1 = $1.25</div></div>
+    </div>
+    <div class="callout"><span class="mark">▸</span><p>Don't guess — flip to the next slide and <b>run the numbers yourself</b> with the live calculator.</p></div>
+  </div>
+</section>
+
+<!-- ===== 24 · TOOL 3 · SUIT CALCULATOR ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 3 · The LVMH suit model<span class="lo">Centerpiece · Run it live</span></div>
+    <h2 style="margin-bottom:18px">Watch euro revenue rise — even as the dollar price falls.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Suit Revenue Calculator</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> the sliders are set to the case. Drag the <b>November rate</b> lower (a stronger dollar) and watch the euro revenue climb despite the discount.</div>
+          <div class="ctrl"><label>List price (USD) <span class="v" id="suPriceV">$8,000</span></label><input type="number" id="suPrice" value="8000" min="0" step="100"></div>
+          <div class="ctrl"><label>Holiday discount <span class="v" id="suCutV">10%</span></label><input type="range" id="suCut" min="0" max="30" step="1" value="10"></div>
+          <div class="ctrl"><label>March rate <span class="v" id="suMarV">€1 = $1.50</span></label><input type="range" id="suMar" min="1.00" max="1.80" step="0.01" value="1.50"></div>
+          <div class="ctrl"><label>November rate <span class="v" id="suNovV">€1 = $1.25</span></label><input type="range" id="suNov" min="1.00" max="1.80" step="0.01" value="1.25"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Discounted dollar price</span><span class="big" id="suDollar">$7,200</span><span class="sub">what the U.S. customer now pays</span></div>
+          <div class="minirow">
+            <div class="mini"><div class="l">€ revenue · March</div><div class="n" id="suEurMar">€5,333</div></div>
+            <div class="mini"><div class="l">€ revenue · November</div><div class="n" id="suEurNov">€5,760</div></div>
+          </div>
+          <div class="minirow">
+            <div class="mini"><div class="l">Change per suit</div><div class="n" id="suDelta">+€427</div></div>
+            <div class="mini"><div class="l">Change %</div><div class="n" id="suPct">+8.0%</div></div>
+          </div>
+          <div id="suBars" style="margin:6px 0 14px"></div>
+          <div class="verdict pos" id="suVerdict"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 25 · CASE Q1 TAKEAWAY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Case Q1 · The answer<span class="lo">Case</span></div>
+    <h2>The discount cost less than the currency gave back.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>In March the suit earned <strong>$8,000 ÷ 1.50 = €5,333</strong>. In November the discounted suit earned <strong>$7,200 ÷ 1.25 = €5,760</strong> — a gain of <em>+€427 per suit (+8%)</em>.</p>
+        <p>Why? The dollar appreciated ~20%, so each dollar now buys about <strong>1.20×</strong> more euros. Stack that on the 10% cut: <strong>0.90 × 1.20 = 1.08</strong>. The currency swing more than paid for the discount.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">€5,333</span><span class="lab">March euro revenue per suit</span></div>
+        <div class="stat"><span class="num">€5,760</span><span class="lab">November euro revenue per suit</span></div>
+        <div class="stat"><span class="num">+8%</span><span class="lab">net change — revenue rose</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 26 · CASE Q2 SETUP ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Case Question 2<span class="lo">The demand curve</span></div>
+    <h2>Prices went up. So did sales.</h2>
+    <p class="lead" style="margin-bottom:26px">While rivals like Chanel cut U.S. prices 7–10% as the dollar strengthened, Louis Vuitton did the opposite. During 2008 it <strong>raised prices twice</strong>, an average increase of about <strong>10%</strong> — and sales <em>kept climbing</em>.</p>
+    <div class="callout"><span class="mark">▸</span><p>For an ordinary product, higher prices mean lower demand. <b>What does this say about the typical Louis Vuitton customer?</b> Run the next tool to see.</p></div>
+  </div>
+</section>
+
+<!-- ===== 27 · TOOL 4 · VEBLEN ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 4 · The demand-curve simulator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Toggle a normal good against a luxury good.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Demand Curve Explorer</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> switch between the two customer types, then drag the price. Watch the dot move — and notice the Vuitton curve slopes the "wrong" way.</div>
+          <div class="ctrl"><label style="margin-bottom:11px">Customer type</label>
+            <div class="seg" id="veSeg"><button data-mode="normal">Normal good</button><button data-mode="veblen" class="on">Louis Vuitton</button></div>
+          </div>
+          <div class="ctrl"><label>Price level <span class="v" id="vePriceV">$4,100</span></label><input type="range" id="vePrice" min="0" max="100" step="1" value="55"></div>
+          <div class="minirow" style="margin-top:24px">
+            <div class="mini"><div class="l">Qty · normal</div><div class="n" id="veQn">53</div></div>
+            <div class="mini"><div class="l">Qty · Vuitton</div><div class="n red" id="veQv">57</div></div>
+          </div>
+        </div>
+        <div class="tool__output">
+          <div id="veChart" style="margin-bottom:14px"></div>
+          <div class="verdict" id="veNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 28 · CASE Q2 ANSWER ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Case Q2 · The answer<span class="lo">Case</span></div>
+    <h2>The Vuitton customer buys a Veblen good.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>For the typical Louis Vuitton buyer, a higher price <em>signals</em> exclusivity and status — so over a range, demand <strong>rises</strong> with price. The demand curve slopes <strong>upward</strong>, and the customer is <strong>price-inelastic</strong>: prestige, not thrift, drives the purchase.</p>
+        <p>That is why raising prices made Vuitton <em>more</em> desirable, not less.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">BONUS RISK · THE TV AD</div>
+        <h3>Could mass TV cheapen the dream?</h3>
+        <p style="margin-top:8px">In January 2008, Vuitton ran its first-ever TV campaign — a 90-second spot on news channels like <strong>CNN</strong>, leaning on travel heritage. The risk: television is a mass medium, and exposure can <strong>dilute the aura of exclusivity</strong> a luxury brand depends on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 29 · DIVIDER 04 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 16% 50%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 04<span class="lo">Learning Objective 2</span></div>
+    <div class="secnum">04</div>
+    <h2>Factors Affecting Currency Movements</h2>
+    <p>Currencies move on supply and demand. Setting aside government action, four non-governmental forces do most of the pushing and pulling.</p>
+    <div class="topics"><span>Four drivers</span><span>Balance of payments</span><span>Inflation &amp; interest</span></div>
+  </div>
+</section>
+
+<!-- ===== 30 · FOUR DRIVERS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Table 12.5 · Currency drivers<span class="lo">LO2</span></div>
+    <h2>What moves a currency's value?</h2>
+    <p style="margin-bottom:24px">About <strong>$3.2 billion</strong> in currency trades hands every day. Small daily transactions don't move the needle, but these four forces do:</p>
+    <div class="grid g4">
+      <div class="card card--accent"><div class="k">01</div><h3>Transactions</h3><p>Individual &amp; business buying and investing.</p></div>
+      <div class="card card--accent"><div class="k">02</div><h3>Inflation</h3><p>Rising prices erode purchasing power.</p></div>
+      <div class="card card--accent"><div class="k">03</div><h3>Interest rates</h3><p>Higher rates pull in foreign investment.</p></div>
+      <div class="card card--accent"><div class="k">04</div><h3>Trade &amp; investment</h3><p>Exports, imports, and cross-border flows.</p></div>
+    </div>
+    <div class="callout" style="margin-top:24px"><span class="mark">▸</span><p><b>Speculators</b> also trade on predicted moves — criticized after 2008 for chasing profit, but they can also help balance both sides of a currency's value.</p></div>
+  </div>
+</section>
+
+<!-- ===== 31 · BALANCE OF PAYMENTS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Balance of payments<span class="lo">LO2</span></div>
+    <h2>A nation's financial scorecard has five parts.</h2>
+    <p style="margin-bottom:22px">A balance-of-payments statement catalogues every currency-related activity in a country — and it always balances by design.</p>
+    <div class="feat">
+      <div class="row"><div class="idx">01</div><div><h3>Current account</h3><p>Trade in merchandise, services, income, and current transfers (gifts and grants).</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Capital account</h3><p>Capital transfers and non-produced, non-financial assets. Usually little activity.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Financial account</h3><p>Direct and portfolio investment — buying stocks, bonds, factories, or companies.</p></div></div>
+      <div class="row"><div class="idx">04</div><div><h3>Net errors &amp; omissions</h3><p>The plug that makes the statement balance when data is incomplete.</p></div></div>
+      <div class="row"><div class="idx">05</div><div><h3>Reserves &amp; related items</h3><p>Official reserves — most commonly held in <em>U.S. dollars</em>, the reserve currency.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 32 · DEFICITS vs SURPLUSES ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Trade deficits &amp; surpluses<span class="lo">LO2</span></div>
+    <h2>Which way trade tilts pushes the currency.</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <div class="k" style="color:var(--ink-soft)">DEFICIT · IMPORT &gt; EXPORT</div>
+        <h3>Home currency weakens</h3>
+        <p style="margin-top:8px">Buyers need <strong>foreign</strong> currency to pay for imports. Demand for that currency rises, so the home currency tends to <strong>depreciate</strong>.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">SURPLUS · EXPORT &gt; IMPORT</div>
+        <h3>Home currency strengthens</h3>
+        <p style="margin-top:8px">Foreign buyers need <strong>your</strong> currency to pay for exports. Demand for it rises, so the home currency tends to <strong>appreciate</strong>.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:24px"><span class="mark">▸</span><p>The <b>UK traditionally runs a trade deficit with Germany</b>, which exports heavily while Anglo economies import and spend.</p></div>
+  </div>
+</section>
+
+<!-- ===== 33 · TOOL 5 · TRADE BALANCE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 5 · Trade-balance simulator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Tip the scale and read the currency pressure.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Trade Balance &amp; Currency Pressure</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> drag exports and imports. The scale tilts, and the plain-English readout tells you whether the home currency strengthens or weakens.</div>
+          <div class="ctrl"><label>Exports <span class="v" id="trExpV">$120B</span></label><input type="range" id="trExp" min="0" max="300" step="5" value="120"></div>
+          <div class="ctrl"><label>Imports <span class="v" id="trImpV">$150B</span></label><input type="range" id="trImp" min="0" max="300" step="5" value="150"></div>
+        </div>
+        <div class="tool__output">
+          <div style="position:relative;width:260px;height:60px;margin:0 auto 14px">
+            <div style="position:absolute;left:calc(50% - 12px);bottom:0;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:16px solid var(--ink-faint)"></div>
+            <div id="trTilt" style="position:absolute;left:8px;right:8px;bottom:16px;height:9px;background:var(--ink);border-radius:6px;transform-origin:50% 50%;transition:transform .35s ease"></div>
+            <div style="position:absolute;left:0;bottom:28px;font-family:var(--mono);font-size:10px;color:var(--ink-faint)">EXPORTS</div>
+            <div style="position:absolute;right:0;bottom:28px;font-family:var(--mono);font-size:10px;color:var(--ink-faint)">IMPORTS</div>
+          </div>
+          <div class="readout"><span class="lab" id="trState">TRADE DEFICIT</span><span class="big" id="trBal">−$30B</span><span class="sub">exports minus imports</span></div>
+          <div id="trBars" style="margin-bottom:14px"></div>
+          <div class="verdict" id="trDir"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 34 · INFLATION ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Inflation<span class="lo">LO2</span></div>
+    <h2>When prices rise, the currency feels it.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p><em>Inflation</em> is a general rise in the price of goods and services. Expected inflation <strong>weakens purchasing power</strong>, and the exchange rate reflects that weakness.</p>
+        <p>In India, year-to-year inflation once hit <strong>10.5%</strong> — the price of milk rose about 1.8 to <strong>29.4 rupees</strong> per container, hitting bottom-of-the-pyramid consumers hardest and adding pressure on the rupee.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">10.5%</span><span class="lab">India year-over-year inflation</span></div>
+        <div class="stat"><span class="num">₹29.4</span><span class="lab">price of milk after the rise</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 35 · INTEREST + FISHER ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Interest rates &amp; the Fisher effect<span class="lo">LO2</span></div>
+    <h2>Interest rates pull money — but inflation hides inside them.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>Countries with <strong>high interest rates</strong> attract foreign investment in bonds, lifting demand for their currency. But the stated rate is not the whole story.</p>
+        <p>The <em>Fisher effect</em>: <strong>nominal rate = real rate + inflation</strong>. So a real return only emerges after you strip inflation out.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">WORKED EXAMPLE · MEXICO</div>
+        <p class="mono" style="font-size:16px;color:var(--ink);margin:10px 0 4px">Nominal 5% = real x + inflation 2%</p>
+        <p class="mono" style="font-size:16px;color:var(--ink)">5 = x + 2 →  <b style="color:var(--red)">x = 3%</b></p>
+        <p style="margin-top:10px">The real interest rate in Mexico is just 3%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 36 · TOOL 6 · FISHER ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 6 · Fisher-effect calculator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Split a stated rate into real return and inflation.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Real Interest Rate Finder</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> set the stated (nominal) rate and inflation. The bar shows how much is real return versus inflation. Push inflation above the nominal rate to make the real return negative.</div>
+          <div class="ctrl"><label>Nominal interest rate <span class="v" id="fiNomV">5.0%</span></label><input type="range" id="fiNom" min="0" max="20" step="0.5" value="5"></div>
+          <div class="ctrl"><label>Inflation rate <span class="v" id="fiInfV">2.0%</span></label><input type="range" id="fiInf" min="0" max="20" step="0.5" value="2"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Real interest rate</span><span class="big" id="fiReal">3.0%</span><span class="sub">what lenders actually earn after inflation</span></div>
+          <div id="fiBar" style="margin-bottom:14px"></div>
+          <div class="verdict" id="fiNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 37 · DIVIDER 05 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 84% 50%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 05<span class="lo">Learning Objective 3</span></div>
+    <div class="secnum">05</div>
+    <h2>The Law of One Price &amp; Purchasing Power Parity</h2>
+    <p>In theory, the same good should cost the same everywhere once you convert the currency. In practice it rarely does — and that gap is full of marketing insight.</p>
+    <div class="topics"><span>Law of one price</span><span>Purchasing power</span><span>The Big Mac Index</span></div>
+  </div>
+</section>
+
+<!-- ===== 38 · LAW OF ONE PRICE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Law of one price<span class="lo">LO3</span></div>
+    <h2>Identical goods, identical price — once converted.</h2>
+    <p style="margin-bottom:22px">A loaf of bread costs <strong>1.5 zloty</strong> in Poland and <strong>1,500 rubles</strong> in Belarus. At a rate of 1 zloty = 1,000 rubles, those are the <em>same price</em> — the apparent gap is just currency.</p>
+    <div class="grid g2">
+      <div class="card card--accent">
+        <div class="k">LAW HOLDS</div>
+        <p class="mono" style="font-size:15px;color:var(--ink);margin:10px 0">1.5 zloty × 1,000 = 1,500 rubles</p>
+        <p>Convert and the prices match exactly. The law of one price holds.</p>
+      </div>
+      <div class="card">
+        <div class="k" style="color:var(--ink-soft)">LAW BREAKS</div>
+        <p class="mono" style="font-size:15px;color:var(--ink);margin:10px 0">2 zloty × 1,000 = 2,000 vs 1,500</p>
+        <p>If bread is 2 zloty in Poland, it converts to 2,000 rubles — pricier than Belarus. The zloty buys less bread.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 39 · PURCHASING POWER + BIG MAC ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Purchasing power &amp; PPP<span class="lo">LO3</span></div>
+    <h2>What a currency actually buys.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p><em>Purchasing power</em> is the amount of goods a unit of currency can buy. The <strong>Big Mac Index</strong> (from <em>The Economist</em>) compares one burger across markets — a quick, single-item gauge.</p>
+        <p>For a fuller picture, the <strong>OECD</strong> prices a basket of <strong>1,000+ goods</strong> to compute <em>purchasing power parity</em>, stripping out currency noise.</p>
+      </div>
+      <div class="card">
+        <div class="k">WHY IT MATTERS · MEXICO 1994</div>
+        <p style="margin-top:8px">During the peso crisis, the pesos a dollar could buy dropped <strong>37%</strong> in two weeks — yet consumption <strong>did not fall 37%</strong>. Judging the market by purchasing power, not the raw rate, gave leaders a far more realistic view.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 40 · TOOL 7 · BIG MAC ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 7 · The Big Mac Index<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Which currencies look over- or under-valued?</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Big Mac PPP Explorer</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> set the U.S. burger price. Each bar shows whether a currency looks <b>over-valued</b> (red, right) or <b>under-valued</b> (dark, left) versus the dollar, based on burger prices.</div>
+          <div class="ctrl"><label>U.S. Big Mac price <span class="v" id="bmUSV">$5.69</span></label><input type="range" id="bmUS" min="4.00" max="8.00" step="0.10" value="5.69"></div>
+          <div class="legend" style="margin-top:24px">
+            <span><i style="background:#D03D33"></i>over-valued vs $</span>
+            <span><i style="background:#2E2925"></i>under-valued vs $</span>
+          </div>
+        </div>
+        <div class="tool__output">
+          <div id="bmBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 41 · DIVIDER 06 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 14% 40%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 06<span class="lo">Learning Objective 4</span></div>
+    <div class="secnum">06</div>
+    <h2>Government &amp; Currency</h2>
+    <p>Governments create and back most currencies — so they hold the most powerful levers over value. The biggest lever is the exchange-rate regime they choose.</p>
+    <div class="topics"><span>Floating vs fixed</span><span>Revaluation &amp; devaluation</span><span>Global institutions</span></div>
+  </div>
+</section>
+
+<!-- ===== 42 · FLOATING vs FIXED ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Currency regimes<span class="lo">LO4</span></div>
+    <h2>Two ways to govern a currency's value.</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card card--accent">
+        <div class="k">FLOATING</div>
+        <h3>Let the market decide</h3>
+        <p style="margin-top:8px">Value responds freely to supply and demand. Rising demand brings <strong>appreciation</strong>; falling demand brings <strong>depreciation</strong>. When Japan boosted yen supply, the yen fell <strong>3.1%</strong> against the dollar.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">FIXED / PEGGED</div>
+        <h3>Hold it in a band</h3>
+        <p style="margin-top:8px">A par value with set limits; the central bank intervenes to defend it. Raising the par is <strong>revaluation</strong>, lowering it is <strong>devaluation</strong> — Vietnam devalued the dong 2% to <strong>18,932/$</strong> to deter speculation.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px"><span class="mark">▸</span><p>Run the next tool to feel the difference: a float drifts on daily noise, but a peg can be defended — until the reserves run out.</p></div>
+  </div>
+</section>
+
+<!-- ===== 43 · TOOL 8 · REGIME SIM ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 8 · Floating vs fixed simulator<span class="lo">Live animation</span></div>
+    <h2 style="margin-bottom:18px">Defend the peg — or watch it break.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Exchange-Rate Regime Lab</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> switch to <b>Fixed</b>, then hit <b>Apply market pressure</b> repeatedly. The central bank spends reserves to hold the band — when they hit zero, the peg breaks, just like 1992.</div>
+          <div class="ctrl"><label style="margin-bottom:11px">Regime</label>
+            <div class="seg" id="rgSeg"><button data-mode="float" class="on">Floating</button><button data-mode="fix">Fixed / pegged</button></div>
+          </div>
+          <div class="btnrow" style="margin-bottom:18px"><button class="btn" id="rgPress">Apply market pressure</button><button class="btn--ghost btn" id="rgReset">Reset</button></div>
+          <div id="rgResWrap">
+            <div class="readout" style="margin-bottom:6px"><span class="lab">Central bank reserves</span></div>
+            <div class="meter"><i id="rgRes" style="width:100%"></i></div>
+          </div>
+        </div>
+        <div class="tool__output">
+          <canvas id="rgCanvas"></canvas>
+          <div class="readout" style="margin-top:12px"><span class="lab">Current exchange value</span><span class="big" id="rgVal">100.00</span><span class="sub" id="rgStatus" style="color:var(--red);font-weight:600;min-height:18px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 44 · BLACK WEDNESDAY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>When a peg breaks<span class="lo">LO4</span></div>
+    <h2>Black Wednesday, September 16, 1992.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>The UK had pegged the pound inside the European Exchange Rate Mechanism. Unable to hold the band, the government was forced <strong>out of the ERM</strong> — the most famous broken peg in history.</p>
+        <p>Rumor credited speculator <strong>George Soros</strong> with breaking the pound — and pocketing a reported <strong>$1 billion</strong>. The lesson: fixed regimes give short-term stability but can shatter; floats can't break, but they're far harder to predict day to day.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num">1992</span><span class="lab">pound forced out of the ERM</span></div>
+        <div class="stat"><span class="num">$1B</span><span class="lab">rumored Soros profit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 45 · GLOBAL INSTITUTIONS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Global currency institutions<span class="lo">LO4</span></div>
+    <h2>Built at Bretton Woods, 1944.</h2>
+    <p style="margin-bottom:22px">After World War II, governments met in Bretton Woods, New Hampshire, and created two institutions with separate missions.</p>
+    <div class="grid g2">
+      <div class="card card--accent">
+        <div class="k">IMF</div>
+        <h3>Currency stability</h3>
+        <p style="margin-top:8px">Monitors currencies and provides <strong>short-term loans</strong> in crises, sometimes denominated in <em>Special Drawing Rights</em> — a basket of member currencies.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">WORLD BANK</div>
+        <h3>Long-term development</h3>
+        <p style="margin-top:8px">Originally funded European reconstruction; now focuses on loans and grants to less- and least-developed countries.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px"><span class="mark">▸</span><p>The <b>$35/oz gold standard</b> held until the early 1970s. Decades later, the IMF backed a <b>€110B ($143B)</b> loan to stabilize Greece and the euro in 2010.</p></div>
+  </div>
+</section>
+<!-- ===== 46 · DIVIDER 07 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 86% 50%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 07<span class="lo">Learning Objective 4</span></div>
+    <div class="secnum">07</div>
+    <h2>Managing Currency Risk</h2>
+    <p>Great marketing can still lose money if currencies move the wrong way. The defense: predict the risk, then hedge what you can't control.</p>
+    <div class="topics"><span>Exposure scales</span><span>Forward rates &amp; ratings</span><span>Hedging</span></div>
+  </div>
+</section>
+
+<!-- ===== 47 · RISK SCALES ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Exposure scales with activity<span class="lo">LO4</span></div>
+    <h2>The same swing — a nuisance or a disaster.</h2>
+    <div class="split" style="margin-top:14px">
+      <div class="stack">
+        <p>A <strong>10% drop</strong> in a currency is a minor problem on $200,000 of revenue: a <strong>$20,000</strong> hit. The exact same 10% drop on <strong>$20 million</strong> of revenue is a <strong>$2 million</strong> catastrophe.</p>
+        <p>The more business you do in a country, the more currency risk you carry — which is precisely why large operations hedge.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><span class="num" style="color:var(--ink)">$20K</span><span class="lab">10% loss on $200K of revenue</span></div>
+        <div class="stat"><span class="num">$2M</span><span class="lab">10% loss on $20M of revenue</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 48 · TOOL 9 · RISK ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 9 · Currency-exposure calculator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">See your loss scale with your revenue.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Exposure &amp; Loss Estimator</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> tap a preset or type your own revenue, then drag the currency drop. The two mini-figures contrast a small operation with a large one.</div>
+          <div class="ctrl"><label>Revenue in the country (USD)</label><input type="number" id="rkRev" value="2000000" min="0" step="100000"></div>
+          <div class="btnrow" id="rkPresets" style="margin:-6px 0 18px"><button class="btn--ghost btn" data-val="200000">$200K</button><button class="btn--ghost btn" data-val="20000000">$20M</button></div>
+          <div class="ctrl"><label>Currency drop <span class="v" id="rkDropV">10%</span></label><input type="range" id="rkDrop" min="0" max="40" step="1" value="10"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Revenue lost to the swing</span><span class="big" id="rkLoss">$200,000</span><span class="sub" id="rkLossSub"></span></div>
+          <div class="minirow">
+            <div class="mini"><div class="l">Loss on $200K</div><div class="n" id="rkSmall">$20,000</div></div>
+            <div class="mini"><div class="l">Loss on $20M</div><div class="n red" id="rkBig">$2,000,000</div></div>
+          </div>
+          <div class="verdict" id="rkVerdict"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 49 · FORWARD RATES + RATINGS ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Predicting currency risk<span class="lo">LO4</span></div>
+    <h2>Two ways to read the market's mind.</h2>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card card--accent">
+        <div class="k">FORWARD RATES</div>
+        <h3>The market's bet</h3>
+        <p style="margin-top:8px">Rates for delivery <strong>30, 90, or 180 days</strong> out. A forward below the spot signals a <em>discount</em>; above it, a <em>premium</em>. In theory they should predict the future rate — research says they don't, which is how speculators try to profit.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">SOVEREIGNTY RATINGS</div>
+        <h3>The country's report card</h3>
+        <p style="margin-top:8px">Moody's and S&amp;P score the odds a country defaults. <strong>AAA</strong> is safest; lower grades like AA or BBB carry more risk. A downgrade can trigger selling of that country's currency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 50 · HEDGING · FORWARD vs FUTURES ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Hedging currency risk<span class="lo">LO4</span></div>
+    <h2>Two contracts that lock in a rate.</h2>
+    <p style="margin-bottom:22px"><em>Hedging</em> is any financial move that reduces risk. Two instruments dominate — similar in spirit, different in the details.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="k" style="color:var(--ink-soft)">FORWARD CONTRACT</div>
+        <h3>Custom and precise</h3>
+        <p style="margin-top:8px">Tailored to a <strong>specific amount</strong> and <strong>any date</strong> you choose (30 / 60 / 90 days). You pay for the full contract.</p>
+      </div>
+      <div class="card card--accent">
+        <div class="k">FUTURES CONTRACT</div>
+        <h3>Standardized and capital-light</h3>
+        <p style="margin-top:8px"><strong>Standardized amounts</strong>, only about <strong>four maturity dates</strong> a year — but you put down only a <strong>percentage</strong> up front, freeing cash for the business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 51 · TOOL 10 · HEDGE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 10 · Hedging simulator<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Lock the rate, or ride the market.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Forward-Contract Hedge Lab</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> hit <b>Roll the market</b> to throw a random future rate. With <b>Hedge</b> on, your payout is flat and certain; with it off, your payout rides wherever the rate lands.</div>
+          <div class="ctrl"><label style="margin-bottom:11px">Strategy</label>
+            <div class="seg" id="hgSeg"><button data-mode="hedge" class="on">Hedge (lock rate)</button><button data-mode="no">Stay unhedged</button></div>
+          </div>
+          <div class="ctrl"><label>Euros to convert</label><input type="number" id="hgAmt" value="1000000" min="0" step="50000"></div>
+          <div class="ctrl"><label>Locked forward rate <span class="v" id="hgFwdV">€1 = $1.090</span></label><input type="range" id="hgFwd" min="0.95" max="1.25" step="0.005" value="1.09"></div>
+          <div class="ctrl"><label>Actual future rate <span class="v" id="hgFutV">€1 = $1.050</span></label><input type="range" id="hgFut" min="0.95" max="1.25" step="0.005" value="1.05"></div>
+          <div class="btnrow"><button class="btn" id="hgRoll">🎲 Roll the market</button></div>
+        </div>
+        <div class="tool__output">
+          <div class="minirow">
+            <div class="mini"><div class="l">Locked (hedged)</div><div class="n good" id="hgHedged">$1,090,000</div></div>
+            <div class="mini"><div class="l">At market (unhedged)</div><div class="n" id="hgUnhedged">$1,050,000</div></div>
+          </div>
+          <div id="hgChart" style="margin-bottom:14px"></div>
+          <div class="verdict pos" id="hgVerdict"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 52 · DIVIDER 08 ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 16% 60%, transparent 0 16px, #fff 16px 17.5px)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Section 08<span class="lo">Learning Objective 5</span></div>
+    <div class="secnum">08</div>
+    <h2>Funding, Trade &amp; the Marketing Mix</h2>
+    <p>Finally, finance loops back to marketing. How companies raise capital, trade without hard currency, and price across borders all reshape the four Ps.</p>
+    <div class="topics"><span>Funding &amp; countertrade</span><span>Finance × the 4 Ps</span><span>Price escalation</span></div>
+  </div>
+</section>
+
+<!-- ===== 53 · FUNDING + COUNTERTRADE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Funding &amp; countertrade<span class="lo">LO5</span></div>
+    <h2>Raising capital — and trading without cash.</h2>
+    <div class="split" style="margin-top:12px">
+      <div class="stack">
+        <p>Equity is raised at the major exchanges — <strong>London, Tokyo, New York</strong> (plus Frankfurt and Hong Kong). For debt, <em>Eurobonds</em> are issued outside a country in a different currency; <em>foreign bonds</em> sell abroad in the issuer's currency. Development banks (World Bank, Inter-American, African, U.S. Ex-Im) lend too.</p>
+        <p>When a partner lacks hard currency, firms use <em>countertrade</em> — and internal tools like <strong>transfer prices</strong>, <strong>shadow pricing</strong> (which counts environmental costs), and <strong>tax havens</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="k">FOUR FORMS OF COUNTERTRADE</div>
+        <div class="feat" style="margin-top:8px">
+          <div class="row" style="padding:9px 0"><div class="idx">1</div><div><h3 style="font-size:15px">Barter</h3><p style="font-size:13.5px">Direct goods-for-goods, no cash.</p></div></div>
+          <div class="row" style="padding:9px 0"><div class="idx">2</div><div><h3 style="font-size:15px">Buy-back</h3><p style="font-size:13.5px">Sell equipment, buy back what it produces.</p></div></div>
+          <div class="row" style="padding:9px 0"><div class="idx">3</div><div><h3 style="font-size:15px">Compensation deals</h3><p style="font-size:13.5px">Mix of cash and goods.</p></div></div>
+          <div class="row" style="padding:9px 0"><div class="idx">4</div><div><h3 style="font-size:15px">Counter-purchases</h3><p style="font-size:13.5px">Offset trades via two contracts.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 54 · FINANCE × 4 Ps ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>International finance &amp; the marketing mix<span class="lo">LO5</span></div>
+    <h2>Currency touches all five Ps.</h2>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card card--accent"><div class="k">MARKETS</div><p style="margin-top:6px">Weaker purchasing power shifts segments. Brazil's 1990s inflation left neighborhoods of <em>partially built</em> houses.</p></div>
+      <div class="card card--accent"><div class="k">PRODUCTS</div><p style="margin-top:6px">Price and quality drive positioning; raising prices to protect margins forces repositioning.</p></div>
+      <div class="card card--accent"><div class="k">PRICES</div><p style="margin-top:6px">Exchange swings, price escalation, and government-set prices reshape what you can charge.</p></div>
+      <div class="card card--accent"><div class="k">PLACE</div><p style="margin-top:6px">Distribution costs and <em>currency convertibility</em> determine whether money can even move.</p></div>
+      <div class="card card--accent"><div class="k">PROMOTIONS</div><p style="margin-top:6px">Coupons and trade discounts lose their punch when exchange rates shift mid-campaign.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 55 · PRICES DEEP-DIVE ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Prices · the deep dive<span class="lo">LO5</span></div>
+    <h2>Why the same bottle costs double abroad.</h2>
+    <div class="split" style="margin-top:12px">
+      <table class="dtable">
+        <thead><tr><th>Cause of price escalation</th></tr></thead>
+        <tbody>
+          <tr><td>Transportation costs</td></tr>
+          <tr><td>Tariffs (government fees)</td></tr>
+          <tr><td>Importer margins</td></tr>
+          <tr><td>Wholesaler margins</td></tr>
+          <tr><td>Retailer margins</td></tr>
+          <tr><td>Taxes (VAT and others)</td></tr>
+        </tbody>
+      </table>
+      <div class="stack">
+        <p>A bottle of Spanish wine that sells for <strong>$5 in Madrid</strong> can hit <strong>$10 or more</strong> abroad — stacked up by the costs above (Table 12.16).</p>
+        <div class="callout"><span class="mark">▸</span><p><b>Administered prices</b> are government-set — critics call it price-fixing. Russia, as a large buyer, pushed GlaxoSmithKline for a <b>15% cut</b> on HIV drugs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 56 · TOOL 11 · ESCALATION ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Tool 11 · Price-escalation builder<span class="lo">Run it live</span></div>
+    <h2 style="margin-bottom:18px">Stack the costs and watch the shelf price climb.</h2>
+    <div class="tool">
+      <div class="tool__bar"><span class="dot"></span><span class="name">Cross-Border Price Builder</span><span class="live">LIVE</span></div>
+      <div class="tool__body">
+        <div class="tool__controls">
+          <div class="tool__help"><b>Try it:</b> start with the Madrid wine ($5). Add transport, then drag the tariff, channel margins, and tax. The bar shows what each layer adds — and the multiplier on the source price.</div>
+          <div class="ctrl"><label>Factory / source price (USD) <span class="v" id="esBaseV">$5.00</span></label><input type="number" id="esBase" value="5" min="0" step="0.5"></div>
+          <div class="ctrl"><label>Transport (USD) <span class="v" id="esShipV">$3.00</span></label><input type="number" id="esShip" value="3" min="0" step="0.5"></div>
+          <div class="ctrl"><label>Tariff <span class="v" id="esTarV">12%</span></label><input type="range" id="esTar" min="0" max="60" step="1" value="12"></div>
+          <div class="ctrl"><label>Channel margins <span class="v" id="esMarV">45%</span></label><input type="range" id="esMar" min="0" max="120" step="5" value="45"></div>
+          <div class="ctrl"><label>Tax / VAT <span class="v" id="esTaxV">10%</span></label><input type="range" id="esTax" min="0" max="30" step="1" value="10"></div>
+        </div>
+        <div class="tool__output">
+          <div class="readout"><span class="lab">Final shelf price abroad</span><span class="big" id="esFinal">$13.30</span><span class="sub" id="esFinalSub"></span></div>
+          <div style="font-size:13.5px;color:var(--ink-soft);margin:-8px 0 16px">Total markup over source &nbsp;<b class="mono" style="color:var(--red);font-size:16px" id="esMult">×2.7</b></div>
+          <div id="esStack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 57 · GLOSSARY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>Key terms<span class="lo">Chapter 12 glossary</span></div>
+    <h2 style="margin-bottom:22px">The vocabulary, in one place.</h2>
+    <div class="termgrid g3">
+      <div class="term"><b>Hard currency</b><span>Exchangeable for other currencies worldwide.</span></div>
+      <div class="term"><b>Soft currency</b><span>Cannot be traded at major financial centers.</span></div>
+      <div class="term"><b>Exchange rate</b><span>Rate at which one currency trades for another.</span></div>
+      <div class="term"><b>Capital market</b><span>Any venue where businesses raise funds.</span></div>
+      <div class="term"><b>Trade deficit</b><span>Imports exceed exports.</span></div>
+      <div class="term"><b>Trade surplus</b><span>Exports exceed imports.</span></div>
+      <div class="term"><b>Floating regime</b><span>Value responds freely to market forces.</span></div>
+      <div class="term"><b>Fixed / pegged regime</b><span>Value held to a set band or par.</span></div>
+      <div class="term"><b>Forward rates</b><span>Rates for currency delivery at a future date.</span></div>
+      <div class="term"><b>Sovereignty ratings</b><span>Odds a country defaults on its debt.</span></div>
+      <div class="term"><b>Hedging</b><span>Any financial process that reduces risk.</span></div>
+      <div class="term"><b>Futures contract</b><span>Standardized contract to buy/sell currency at a set rate and date.</span></div>
+      <div class="term"><b>Countertrade</b><span>Trading goods without hard currency.</span></div>
+      <div class="term"><b>Terms of payment</b><span>The agreed payment for goods or services.</span></div>
+      <div class="term"><b>Inflation</b><span>A general rise in the price of goods and services.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 58 · SUMMARY ===== -->
+<section class="slide">
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>The whole chapter, in six lines<span class="lo">Recap</span></div>
+    <h2>What to carry out of Chapter 12.</h2>
+    <div class="feat" style="margin-top:18px">
+      <div class="row"><div class="idx">01</div><div><h3>Currency moves revenue on its own</h3><p>A 10% LVMH discount still raised euro revenue because the dollar strengthened ~20%.</p></div></div>
+      <div class="row"><div class="idx">02</div><div><h3>Some demand curves slope up</h3><p>For Veblen goods like Vuitton, a higher price signals status and lifts demand.</p></div></div>
+      <div class="row"><div class="idx">03</div><div><h3>Exposure scales with activity</h3><p>The same swing is a nuisance at $200K and a catastrophe at $20M — so big players hedge.</p></div></div>
+      <div class="row"><div class="idx">04</div><div><h3>Hedging buys certainty</h3><p>Forwards and futures lock a rate; you trade some upside for a payout you can count on.</p></div></div>
+      <div class="row"><div class="idx">05</div><div><h3>Price ≠ exchange rate</h3><p>Law of one price, purchasing power, and PPP reveal what a currency truly buys.</p></div></div>
+      <div class="row"><div class="idx">06</div><div><h3>Finance reshapes all four Ps</h3><p>From price escalation to convertibility, currency runs through the entire marketing mix.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 59 · CLOSE ===== -->
+<section class="slide slide--divider">
+  <div class="deco" style="background:repeating-radial-gradient(circle at 70% 42%, transparent 0 13px, #fff 13px 14.5px);-webkit-mask:radial-gradient(circle at 70% 42%, #000, transparent 62%);mask:radial-gradient(circle at 70% 42%, #000, transparent 62%)"></div>
+  <div class="slide__inner">
+    <div class="eyebrow"><span class="tick"></span>MKTG 416 · Global Marketing Strategy</div>
+    <h2 style="max-width:22ch">Thank you. Questions?</h2>
+    <p>That's the whole of Chapter 12 and the LVMH case — eleven tools you just watched run live. Flip back to any slide with the red <b>LIVE</b> badge and try the sliders yourself.</p>
+    <div class="topics"><span>International Finance &amp; Pricing</span><span>Chapter 12 · Baack &amp; Baack</span><span>LVMH &amp; Louis Vuitton</span></div>
+  </div>
+</section>
+</div>
+
+<div class="counter" id="counter">01 / 01</div>
+<div class="hint" id="hint"><kbd>&larr;</kbd><kbd>&rarr;</kbd> arrow keys to navigate · click the tools to use them</div>
+<div class="nav">
+  <button id="prevBtn" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button id="nextBtn" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+/* ============ SLIDE ENGINE ============ */
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var counter=document.getElementById('counter');
+  var progress=document.getElementById('progress');
+  var prevBtn=document.getElementById('prevBtn');
+  var nextBtn=document.getElementById('nextBtn');
+  var hint=document.getElementById('hint');
+  var idx=0, total=slides.length;
+  function pad(n){return String(n).length<2?'0'+n:String(n);}
+  function show(n){
+    idx=Math.max(0,Math.min(total-1,n));
+    for(var i=0;i<slides.length;i++){slides[i].classList.toggle('active',i===idx);}
+    slides[idx].scrollTop=0;
+    counter.innerHTML='<b>'+pad(idx+1)+'</b> / '+pad(total);
+    progress.style.width=(total<2?100:(idx/(total-1)*100))+'%';
+    prevBtn.disabled=(idx===0); nextBtn.disabled=(idx===total-1);
+    try{history.replaceState(null,'','#'+(idx+1));}catch(e){}
+    if(idx>0&&hint){hint.style.opacity='0';}
+  }
+  function next(){show(idx+1);} function prev(){show(idx-1);}
+  nextBtn.addEventListener('click',next);
+  prevBtn.addEventListener('click',prev);
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    var typing=t&&((t.matches&&t.matches('input,select,textarea'))||t.isContentEditable);
+    if(e.key==='ArrowRight'||e.key==='PageDown'){next();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){prev();}
+    else if(e.key===' '&&!typing){e.preventDefault();next();}
+    else if(e.key==='Home'){show(0);}
+    else if(e.key==='End'){show(total-1);}
+  });
+  // touch swipe
+  var sx=0,sy=0;
+  deck.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  deck.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0)next(); else prev(); }
+  },{passive:true});
+  var h=parseInt((location.hash||'').replace('#',''),10);
+  show(isNaN(h)?0:h-1);
+
+  /* ============ WIDGET BOOT ============ */
+  var widgets=['initConverter','initPct','initSuit','initVeblen','initTrade','initFisher','initBigMac','initRegime','initRisk','initHedge','initEscalation'];
+  function boot(){
+    for(var i=0;i<widgets.length;i++){
+      try{ if(typeof window[widgets[i]]==='function'){window[widgets[i]]();} }
+      catch(err){ if(window.console)console.error(widgets[i],err); }
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);} else {boot();}
+})();
+
+/* ============ SHARED HELPERS ============ */
+function $(id){return document.getElementById(id);}
+function fmt(n,d){d=d==null?2:d; return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function money(n,sym,d){sym=sym||'$';d=d==null?0:d;return sym+fmt(Math.abs(n),d);}
+function signMoney(n,sym,d){return (n<0?'−':'+')+money(n,sym,d);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function randn(){return (Math.random()+Math.random()+Math.random()+Math.random()-2)/1.25;}
+
+/* ---------- 1. CURRENCY CONVERTER (direct vs indirect) ---------- */
+function initConverter(){
+  var amt=$('cvAmt'),rate=$('cvRate'),rv=$('cvRateV');
+  if(!amt||!rate) return;
+  function up(){
+    var a=Math.max(0,parseFloat(amt.value)||0);
+    var r=parseFloat(rate.value);
+    rv.textContent='€1 = $'+fmt(r,2);
+    $('cvResult').textContent=money(a*r,'$',2);
+    $('cvResSub').textContent='for €'+fmt(a,0)+' at this rate';
+    $('cvDirect').textContent='1 EUR = $'+fmt(r,4);
+    $('cvIndirect').textContent='$1 = €'+fmt(1/r,4);
+  }
+  amt.addEventListener('input',up); rate.addEventListener('input',up); up();
+}
+
+/* ---------- 2. PERCENTAGE CHANGE ---------- */
+function initPct(){
+  var beg=$('pcBeg'),end=$('pcEnd');
+  if(!beg||!end) return;
+  function up(){
+    var b=parseFloat(beg.value)||0, e=parseFloat(end.value)||0;
+    var pct=b?((e-b)/b*100):0;
+    var out=$('pcOut'); out.textContent=(pct>=0?'+':'−')+fmt(Math.abs(pct),1)+'%';
+    out.className='big '+(pct>=0?'good':'');
+    var moved=Math.abs(pct);
+    var word=pct<0
+      ? 'The pound <b>lost '+fmt(moved,1)+'%</b> of its value against the euro. Mirror image: the euro became worth about '+fmt(moved,1)+'% more in pounds.'
+      : (pct>0
+        ? 'The pound <b>gained '+fmt(moved,1)+'%</b> against the euro. Mirror image: the euro became worth about '+fmt(moved,1)+'% less in pounds.'
+        : 'No change — the rate held steady.');
+    $('pcWord').innerHTML=word;
+    // bars
+    var mx=Math.max(b,e,0.01);
+    function bar(x,val,col,lab){
+      var h=val/mx*120;
+      return '<g transform="translate('+x+',0)">'+
+        '<rect x="0" y="'+(140-h)+'" width="86" height="'+h+'" rx="5" fill="'+col+'"/>'+
+        '<text x="43" y="'+(132-h)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+col+'">'+fmt(val,2)+'</text>'+
+        '<text x="43" y="162" text-anchor="middle" font-size="11">'+lab+'</text></g>';
+    }
+    $('pcBars').innerHTML='<svg viewBox="0 0 300 175" class="chart">'+
+      bar(50,b,'#6A625A','Beginning')+bar(170,e,'#D03D33','Ending')+
+      '<line x1="20" y1="140" x2="290" y2="140" stroke="#E7E1DB"/></svg>';
+  }
+  beg.addEventListener('input',up); end.addEventListener('input',up); up();
+}
+
+/* ---------- 3. LVMH SUIT — CASE STUDY CALCULATOR ---------- */
+function initSuit(){
+  var price=$('suPrice'),cut=$('suCut'),mar=$('suMar'),nov=$('suNov');
+  if(!price||!cut) return;
+  function up(){
+    var P=parseFloat(price.value), C=parseFloat(cut.value), M=parseFloat(mar.value), N=parseFloat(nov.value);
+    $('suPriceV').textContent='$'+fmt(P,0);
+    $('suCutV').textContent=fmt(C,0)+'%';
+    $('suMarV').textContent='€1 = $'+fmt(M,2);
+    $('suNovV').textContent='€1 = $'+fmt(N,2);
+    var Pcut=P*(1-C/100);
+    var eMar=P/M, eCut=Pcut/M, eNov=Pcut/N;
+    var delta=eNov-eMar, pct=eMar?delta/eMar*100:0;
+    $('suDollar').textContent=money(Pcut,'$',0);
+    $('suEurMar').textContent=money(eMar,'€',0);
+    $('suEurNov').textContent=money(eNov,'€',0);
+    $('suDelta').textContent=signMoney(delta,'€',0);
+    var dn=$('suDelta'); dn.className='n '+(delta>=0?'good':'red');
+    $('suPct').textContent=(pct>=0?'+':'−')+fmt(Math.abs(pct),1)+'%';
+    $('suPct').className='n '+(pct>=0?'good':'red');
+    var v=$('suVerdict');
+    if(delta>=0){
+      v.className='verdict pos';
+      v.innerHTML='Even after cutting the dollar price <b>'+fmt(C,0)+'%</b>, the stronger dollar means each suit now brings in <b>'+signMoney(delta,'€',0)+' more</b> ('+(pct>=0?'+':'')+fmt(pct,1)+'%) in euro revenue. The currency swing more than paid for the discount.';
+    } else {
+      v.className='verdict';
+      v.innerHTML='Here the <b>'+fmt(C,0)+'% discount outweighs</b> the currency move — euro revenue per suit falls by '+money(delta,'€',0)+' ('+fmt(pct,1)+'%). Try a stronger dollar (lower November rate) to flip it.';
+    }
+    // 3-bar chart: March / Only the cut / November
+    var vals=[eMar,eCut,eNov], labs=['March\n€1=$'+fmt(M,2),'Cut only\nsame rate','November\n€1=$'+fmt(N,2)], cols=['#6A625A','#C9AFA9','#D03D33'];
+    var mx=Math.max.apply(null,vals)*1.12;
+    var svg='<svg viewBox="0 0 460 220" class="chart">';
+    for(var i=0;i<3;i++){
+      var h=vals[i]/mx*150, x=40+i*140;
+      svg+='<rect x="'+x+'" y="'+(170-h)+'" width="100" height="'+h+'" rx="6" fill="'+cols[i]+'"/>';
+      svg+='<text x="'+(x+50)+'" y="'+(162-h)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+cols[i]+'">€'+fmt(vals[i],0)+'</text>';
+      var parts=labs[i].split('\n');
+      svg+='<text x="'+(x+50)+'" y="190" text-anchor="middle" font-size="11">'+parts[0]+'</text>';
+      svg+='<text x="'+(x+50)+'" y="204" text-anchor="middle" font-size="10" fill="#A49C92">'+parts[1]+'</text>';
+    }
+    svg+='<line x1="24" y1="170" x2="448" y2="170" stroke="#E7E1DB"/></svg>';
+    $('suBars').innerHTML=svg;
+  }
+  [price,cut,mar,nov].forEach(function(s){s.addEventListener('input',up);}); up();
+}
+
+/* ---------- 4. VEBLEN DEMAND CURVE ---------- */
+function initVeblen(){
+  var pr=$('vePrice'); if(!pr) return;
+  var mode='veblen';
+  function normalQ(P){return clamp(100-0.86*P,4,100);}
+  function veblenQ(P){return clamp(16+0.74*P,4,100);}
+  function up(){
+    var P=parseFloat(pr.value);
+    $('vePriceV').textContent='$'+fmt(P*60+800,0);
+    var nQ=normalQ(P), vQ=veblenQ(P), actQ=mode==='veblen'?vQ:nQ;
+    // chart 560x320
+    var L=58,R=540,T=24,B=276, w=R-L, h=B-T;
+    function X(q){return L+q/100*w;}
+    function Y(p){return B-p/100*h;}
+    function line(fn,col,wd,op){
+      var d='';
+      for(var p=0;p<=100;p+=2){var q=fn(p); d+=(p===0?'M':'L')+X(q).toFixed(1)+','+Y(p).toFixed(1)+' ';}
+      return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+wd+'" opacity="'+op+'" stroke-linecap="round"/>';
+    }
+    var dotX=X(actQ),dotY=Y(P),dotCol=mode==='veblen'?'#D03D33':'#2E2925';
+    var svg='<svg viewBox="0 0 560 320" class="chart">';
+    // grid
+    for(var g=0;g<=4;g++){var gy=T+g/4*h; svg+='<line x1="'+L+'" y1="'+gy+'" x2="'+R+'" y2="'+gy+'" stroke="#F0ECE7"/>';}
+    // axes
+    svg+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" stroke="#1A1714" stroke-width="1.5"/>';
+    svg+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+B+'" stroke="#1A1714" stroke-width="1.5"/>';
+    svg+='<text x="'+((L+R)/2)+'" y="306" text-anchor="middle" font-size="12" fill="#6A625A">Quantity demanded &#8594;</text>';
+    svg+='<text transform="translate(20,'+((T+B)/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="#6A625A">Price &#8594;</text>';
+    // curves (inactive dimmer)
+    svg+=line(normalQ,'#2E2925',mode==='normal'?3.2:2,mode==='normal'?1:.28);
+    svg+=line(veblenQ,'#D03D33',mode==='veblen'?3.2:2,mode==='veblen'?1:.28);
+    // guide + dot
+    svg+='<line x1="'+L+'" y1="'+dotY+'" x2="'+dotX+'" y2="'+dotY+'" stroke="'+dotCol+'" stroke-dasharray="4 4" opacity=".5"/>';
+    svg+='<line x1="'+dotX+'" y1="'+B+'" x2="'+dotX+'" y2="'+dotY+'" stroke="'+dotCol+'" stroke-dasharray="4 4" opacity=".5"/>';
+    svg+='<circle cx="'+dotX+'" cy="'+dotY+'" r="8" fill="'+dotCol+'" stroke="#fff" stroke-width="2.5"/>';
+    svg+='</svg>';
+    $('veChart').innerHTML=svg;
+    $('veQn').textContent=fmt(nQ,0);
+    $('veQv').textContent=fmt(vQ,0);
+    var note=$('veNote');
+    if(mode==='veblen'){
+      note.className='verdict';
+      note.innerHTML='For the <b>Louis Vuitton customer</b>, a higher price signals exclusivity and status — so demand <b>rises</b> as price climbs. This upward-sloping demand is a <b>Veblen good</b>: prestige-driven and price-<em>inelastic</em>.';
+    } else {
+      note.className='verdict';
+      note.innerHTML='For a <b>typical good</b>, demand follows the law of demand: as price rises, quantity demanded <b>falls</b>. The curve slopes downward. LV behaves the opposite way.';
+    }
+  }
+  var segs=document.querySelectorAll('#veSeg button');
+  for(var i=0;i<segs.length;i++){segs[i].addEventListener('click',function(){
+    mode=this.getAttribute('data-mode');
+    for(var j=0;j<segs.length;j++)segs[j].classList.toggle('on',segs[j]===this);
+    up();
+  });}
+  pr.addEventListener('input',up); up();
+}
+
+/* ---------- 5. TRADE BALANCE ---------- */
+function initTrade(){
+  var ex=$('trExp'),im=$('trImp'); if(!ex||!im) return;
+  function up(){
+    var E=parseFloat(ex.value), I=parseFloat(im.value), bal=E-I;
+    $('trExpV').textContent='$'+fmt(E,0)+'B';
+    $('trImpV').textContent='$'+fmt(I,0)+'B';
+    var big=$('trBal');
+    big.textContent=(bal>=0?'+':'−')+'$'+fmt(Math.abs(bal),0)+'B';
+    big.className='big '+(bal>=0?'good':'');
+    $('trState').textContent=bal>=0?'TRADE SURPLUS':'TRADE DEFICIT';
+    var v=$('trDir');
+    if(bal<0){
+      v.className='verdict';
+      v.innerHTML='Importing more than you export means buyers must acquire <b>foreign</b> currency to pay for goods. Demand for the foreign currency rises, so the home currency tends to <b>depreciate</b> (weaken).';
+    } else if(bal>0){
+      v.className='verdict pos';
+      v.innerHTML='Exporting more than you import means foreign buyers must acquire <b>your</b> currency. Demand for the home currency rises, so it tends to <b>appreciate</b> (strengthen).';
+    } else {
+      v.className='verdict';
+      v.innerHTML='Exports equal imports — balanced trade puts no net pressure on the currency from this channel.';
+    }
+    // bars
+    var mx=Math.max(E,I,1);
+    function b(x,val,col,lab){var h=val/mx*120;return '<g transform="translate('+x+',0)"><rect x="0" y="'+(140-h)+'" width="86" height="'+h+'" rx="5" fill="'+col+'"/><text x="43" y="'+(132-h)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+col+'">$'+fmt(val,0)+'B</text><text x="43" y="162" text-anchor="middle" font-size="11">'+lab+'</text></g>';}
+    $('trBars').innerHTML='<svg viewBox="0 0 300 175" class="chart">'+b(50,E,'#2E2925','Exports')+b(170,I,'#D03D33','Imports')+'<line x1="20" y1="140" x2="290" y2="140" stroke="#E7E1DB"/></svg>';
+    // tilt beam
+    var ang=clamp(bal*0.25,-16,16);
+    $('trTilt').style.transform='rotate('+ang+'deg)';
+  }
+  ex.addEventListener('input',up); im.addEventListener('input',up); up();
+}
+
+/* ---------- 6. FISHER EFFECT ---------- */
+function initFisher(){
+  var nom=$('fiNom'),inf=$('fiInf'); if(!nom||!inf) return;
+  function up(){
+    var N=parseFloat(nom.value), I=parseFloat(inf.value), R=N-I;
+    $('fiNomV').textContent=fmt(N,1)+'%';
+    $('fiInfV').textContent=fmt(I,1)+'%';
+    var big=$('fiReal'); big.textContent=fmt(R,1)+'%'; big.className='big '+(R<0?'':'ink');
+    $('fiNote').innerHTML='Nominal rate ('+fmt(N,1)+'%) = Real rate (<b>'+fmt(R,1)+'%</b>) + Inflation ('+fmt(I,1)+'%). '+
+      (R<0?'Real return is <b>negative</b> — inflation is eating more than the stated rate pays.':'Lenders earn a real return of '+fmt(R,1)+'% after inflation.');
+    // stacked bar: real + inflation = nominal
+    var total=Math.max(N,0.1), realW=Math.max(0,R)/total*100, infW=Math.min(100,Math.max(0,I)/total*100);
+    $('fiBar').innerHTML='<div style="display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)">'+
+      '<div style="width:'+realW+'%;background:#2E2925;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:12px;font-weight:700">'+(realW>14?'Real '+fmt(R,1)+'%':'')+'</div>'+
+      '<div style="width:'+infW+'%;background:#D03D33;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:12px;font-weight:700">'+(infW>14?'Infl '+fmt(I,1)+'%':'')+'</div></div>';
+  }
+  nom.addEventListener('input',up); inf.addEventListener('input',up); up();
+}
+
+/* ---------- 7. BIG MAC INDEX / PPP ---------- */
+function initBigMac(){
+  var us=$('bmUS'); if(!us) return;
+  var data=[
+    {n:'Switzerland',s:'CHF',local:6.70,rate:0.88},
+    {n:'Norway',s:'kr',local:75,rate:10.8},
+    {n:'Eurozone',s:'€',local:5.39,rate:0.92},
+    {n:'United Kingdom',s:'£',local:4.49,rate:0.79},
+    {n:'Brazil',s:'R$',local:22.90,rate:5.10},
+    {n:'Mexico',s:'Mex$',local:78,rate:17.0},
+    {n:'China',s:'¥',local:25,rate:7.20},
+    {n:'India',s:'₹',local:260,rate:83.0},
+    {n:'Japan',s:'¥',local:450,rate:150}
+  ];
+  function up(){
+    var U=parseFloat(us.value); $('bmUSV').textContent='$'+fmt(U,2);
+    var rows=data.map(function(d){var ppp=d.local/U; var val=(ppp/d.rate-1)*100; return {n:d.n,val:val};});
+    rows.sort(function(a,b){return b.val-a.val;});
+    var mx=Math.max.apply(null,rows.map(function(r){return Math.abs(r.val);})); mx=Math.max(mx,10);
+    var html='';
+    rows.forEach(function(r){
+      var over=r.val>=0, col=over?'#D03D33':'#2E2925', w=Math.abs(r.val)/mx*50;
+      html+='<div style="display:grid;grid-template-columns:118px 1fr 64px;align-items:center;gap:10px;margin-bottom:9px">'+
+        '<div style="font-size:13.5px;color:var(--ink);font-weight:500;text-align:right">'+r.n+'</div>'+
+        '<div style="position:relative;height:18px;background:var(--line-soft);border-radius:5px">'+
+          '<div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink-faint)"></div>'+
+          '<div style="position:absolute;'+(over?'left:50%':'right:50%')+';top:2px;bottom:2px;width:'+w+'%;background:'+col+';border-radius:3px"></div>'+
+        '</div>'+
+        '<div style="font-family:var(--mono);font-weight:700;font-size:13px;color:'+col+'">'+(over?'+':'−')+fmt(Math.abs(r.val),0)+'%</div>'+
+      '</div>';
+    });
+    $('bmBars').innerHTML=html;
+  }
+  us.addEventListener('input',up); up();
+}
+
+/* ---------- 8. FLOATING vs FIXED REGIME (animated) ---------- */
+function initRegime(){
+  var cv=$('rgCanvas'); if(!cv) return;
+  var ctx=cv.getContext('2d');
+  var W=cv.width=720, H=cv.height=300;
+  var mode='float', par=100, band=4.2, value=100, reserves=100, broken=false;
+  var hist=[], pressure=0, raf;
+  var loV=70, hiV=130;
+  function reset(){value=100;reserves=100;broken=false;hist=[];pressure=0;$('rgStatus').textContent='';}
+  function Y(v){return H-20-((v-loV)/(hiV-loV))*(H-40);}
+  function step(){
+    var vol=mode==='float'?0.5:0.42;
+    var bias=0;
+    if(pressure>0){vol+=0.7;bias=-0.9;pressure--;}
+    value+=randn()*vol+bias;
+    if(mode==='fix'&&!broken){
+      if(value<par-band){var pull=(par-band-value); value+=pull*0.55; reserves-=pull*1.7;}
+      else if(value>par+band){var p2=(value-(par+band)); value-=p2*0.55; reserves-=p2*0.8;}
+      if(reserves<100&&pressure<=0)reserves=Math.min(100,reserves+0.25);
+      if(reserves<=0){broken=true;reserves=0;value-=10;$('rgStatus').innerHTML='⚠ <b>PEG BROKEN</b> — like the pound on Black Wednesday, 1992';}
+    }
+    value=clamp(value,loV+1,hiV-1);
+    hist.push(value); if(hist.length>W)hist.shift();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // band / par (fixed mode)
+    if(mode==='fix'){
+      ctx.fillStyle='rgba(208,61,51,0.06)';
+      ctx.fillRect(0,Y(par+band),W,Y(par-band)-Y(par+band));
+      ctx.strokeStyle='rgba(208,61,51,0.35)';ctx.setLineDash([6,5]);ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(0,Y(par+band));ctx.lineTo(W,Y(par+band));ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,Y(par-band));ctx.lineTo(W,Y(par-band));ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(46,41,37,0.5)';ctx.beginPath();ctx.moveTo(0,Y(par));ctx.lineTo(W,Y(par));ctx.stroke();
+    } else {
+      ctx.strokeStyle='#F0ECE7';ctx.lineWidth=1;
+      for(var g=0;g<=4;g++){var gy=20+g/4*(H-40);ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+    }
+    // history line
+    ctx.strokeStyle='#D03D33';ctx.lineWidth=2.4;ctx.lineJoin='round';
+    ctx.beginPath();
+    var x0=W-hist.length;
+    for(var i=0;i<hist.length;i++){var x=x0+i,y=Y(hist[i]); if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+    ctx.stroke();
+    // current dot
+    if(hist.length){var cx=W-1,cy=Y(hist[hist.length-1]); ctx.fillStyle='#D03D33';ctx.beginPath();ctx.arc(cx,cy,4.5,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();}
+  }
+  function loop(){
+    if(cv.closest('.slide')&&cv.closest('.slide').classList.contains('active')){
+      step();draw();
+      $('rgVal').textContent=fmt(value,2);
+      var rw=$('rgRes'); if(rw)rw.style.width=reserves+'%';
+      var rwi=$('rgRes'); if(rwi)rwi.style.background=reserves<30?'#9E2A23':'#D03D33';
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  var segs=document.querySelectorAll('#rgSeg button');
+  for(var i=0;i<segs.length;i++){segs[i].addEventListener('click',function(){
+    mode=this.getAttribute('data-mode');
+    for(var j=0;j<segs.length;j++)segs[j].classList.toggle('on',segs[j]===this);
+    reset();
+    $('rgResWrap').style.display=mode==='fix'?'block':'none';
+  });}
+  var pb=$('rgPress'); if(pb)pb.addEventListener('click',function(){pressure=110;});
+  var rb=$('rgReset'); if(rb)rb.addEventListener('click',reset);
+  $('rgResWrap').style.display='none';
+  loop();
+}
+
+/* ---------- 9. CURRENCY RISK EXPOSURE ---------- */
+function initRisk(){
+  var rev=$('rkRev'),drop=$('rkDrop'); if(!rev||!drop) return;
+  function up(){
+    var R=Math.max(0,parseFloat(rev.value)||0), D=parseFloat(drop.value);
+    $('rkDropV').textContent=fmt(D,0)+'%';
+    var loss=R*D/100;
+    $('rkLoss').textContent=money(loss,'$',0);
+    $('rkLossSub').textContent='wiped out by a '+fmt(D,0)+'% currency drop on '+money(R,'$',0)+' of revenue';
+    var l1=200000*D/100, l2=20000000*D/100;
+    $('rkSmall').textContent=money(l1,'$',0);
+    $('rkBig').textContent=money(l2,'$',0);
+    $('rkVerdict').innerHTML='Same <b>'+fmt(D,0)+'% drop</b>, very different pain: a manageable <b>'+money(l1,'$',0)+'</b> hit on $200K of revenue becomes a <b>'+money(l2,'$',0)+'</b> catastrophe on $20M. <b>Exposure scales with how much business you do in a country</b> — which is exactly why large operations hedge.';
+  }
+  rev.addEventListener('input',up); drop.addEventListener('input',up);
+  var presets=document.querySelectorAll('#rkPresets button');
+  for(var i=0;i<presets.length;i++){presets[i].addEventListener('click',function(){rev.value=this.getAttribute('data-val');up();});}
+  up();
+}
+
+/* ---------- 10. HEDGING SIMULATOR ---------- */
+function initHedge(){
+  var amt=$('hgAmt'),fwd=$('hgFwd'),fut=$('hgFut'); if(!amt||!fwd) return;
+  var mode='hedge';
+  function up(){
+    var A=Math.max(0,parseFloat(amt.value)||0), F=parseFloat(fwd.value), S=parseFloat(fut.value);
+    $('hgFwdV').textContent='€1 = $'+fmt(F,3);
+    $('hgFutV').textContent='€1 = $'+fmt(S,3);
+    var hedged=A*F, unhedged=A*S, diff=unhedged-hedged;
+    $('hgHedged').textContent=money(hedged,'$',0);
+    $('hgUnhedged').textContent=money(unhedged,'$',0);
+    var v=$('hgVerdict');
+    if(mode==='hedge'){
+      v.className='verdict pos';
+      v.innerHTML='You <b>locked the forward rate</b>, so you receive exactly <b>'+money(hedged,'$',0)+'</b> no matter where the market goes. '+(diff>0?'You gave up '+money(diff,'$',0)+' of upside — the price of certainty.':'You avoided a '+money(-diff,'$',0)+' loss. Hedging paid off.')+' <b>Risk removed.</b>';
+    } else {
+      v.className='verdict';
+      v.innerHTML='You stayed <b>unhedged</b>, so your payout rides the market: <b>'+money(unhedged,'$',0)+'</b> today, but it swings every time the rate moves. You\'re '+(diff>0?'ahead by '+money(diff,'$',0)+' right now':'behind by '+money(-diff,'$',0)+' right now')+' versus locking it in. <b>Full exposure.</b>';
+    }
+    // chart: unhedged line across future rate, flat hedged line
+    var lo=0.95,hi=1.25,L=46,Rr=540,T=20,B=180,w=Rr-L,h=B-T;
+    function X(r){return L+(r-lo)/(hi-lo)*w;}
+    var maxV=A*hi, minV=A*lo;
+    function Y(val){return B-(val-minV)/(maxV-minV)*h;}
+    var d=''; for(var r=lo;r<=hi+1e-9;r+=0.01){var val=A*r; d+=(r<=lo+1e-9?'M':'L')+X(r).toFixed(1)+','+Y(val).toFixed(1)+' ';}
+    var hedgeY=Y(hedged);
+    var svg='<svg viewBox="0 0 560 210" class="chart">';
+    for(var g=0;g<=3;g++){var gy=T+g/3*h;svg+='<line x1="'+L+'" y1="'+gy+'" x2="'+Rr+'" y2="'+gy+'" stroke="#F0ECE7"/>';}
+    svg+='<line x1="'+L+'" y1="'+B+'" x2="'+Rr+'" y2="'+B+'" stroke="#1A1714" stroke-width="1.2"/>';
+    svg+='<path d="'+d+'" fill="none" stroke="#2E2925" stroke-width="'+(mode==='hedge'?2:3.2)+'" opacity="'+(mode==='hedge'?.5:1)+'"/>';
+    svg+='<line x1="'+L+'" y1="'+hedgeY+'" x2="'+Rr+'" y2="'+hedgeY+'" stroke="#D03D33" stroke-width="'+(mode==='hedge'?3.2:2)+'" stroke-dasharray="'+(mode==='hedge'?'0':'7 5')+'" opacity="'+(mode==='hedge'?1:.55)+'"/>';
+    var mx=X(S),my=Y(unhedged);
+    svg+='<line x1="'+mx+'" y1="'+T+'" x2="'+mx+'" y2="'+B+'" stroke="#A49C92" stroke-dasharray="4 4"/>';
+    svg+='<circle cx="'+mx+'" cy="'+my+'" r="6" fill="#2E2925" stroke="#fff" stroke-width="2"/>';
+    svg+='<text x="'+L+'" y="200" font-size="11">€1=$'+lo+'</text><text x="'+Rr+'" y="200" text-anchor="end" font-size="11">€1=$'+hi+'</text>';
+    svg+='<text x="'+((L+Rr)/2)+'" y="202" text-anchor="middle" font-size="11" fill="#6A625A">future spot rate in 90 days &#8594;</text>';
+    svg+='</svg>';
+    $('hgChart').innerHTML=svg;
+  }
+  var segs=document.querySelectorAll('#hgSeg button');
+  for(var i=0;i<segs.length;i++){segs[i].addEventListener('click',function(){
+    mode=this.getAttribute('data-mode');
+    for(var j=0;j<segs.length;j++)segs[j].classList.toggle('on',segs[j]===this);
+    up();
+  });}
+  var roll=$('hgRoll'); if(roll)roll.addEventListener('click',function(){fut.value=(0.97+Math.random()*0.26).toFixed(2);up();});
+  [amt,fwd,fut].forEach(function(s){s.addEventListener('input',up);}); up();
+}
+
+/* ---------- 11. PRICE ESCALATION BUILDER ---------- */
+function initEscalation(){
+  var base=$('esBase'),ship=$('esShip'),tar=$('esTar'),mar=$('esMar'),tax=$('esTax');
+  if(!base||!ship) return;
+  function up(){
+    var B=parseFloat(base.value),S=parseFloat(ship.value),Tr=parseFloat(tar.value),M=parseFloat(mar.value),Tx=parseFloat(tax.value);
+    $('esBaseV').textContent='$'+fmt(B,2);
+    $('esShipV').textContent='$'+fmt(S,2);
+    $('esTarV').textContent=fmt(Tr,0)+'%';
+    $('esMarV').textContent=fmt(M,0)+'%';
+    $('esTaxV').textContent=fmt(Tx,0)+'%';
+    var afterShip=B+S, tariff=afterShip*Tr/100, afterTar=afterShip+tariff;
+    var margins=afterTar*M/100, afterMar=afterTar+margins, taxAmt=afterMar*Tx/100, final=afterMar+taxAmt;
+    $('esFinal').textContent=money(final,'$',2);
+    $('esMult').textContent='×'+fmt(final/B,1);
+    $('esFinalSub').textContent='shelf price abroad, up from '+money(B,'$',2)+' at the source';
+    var comps=[['Factory price',B,'#2E2925'],['Transport',S,'#7A726A'],['Tariff',tariff,'#D03D33'],['Channel margins',margins,'#C9AFA9'],['Tax',taxAmt,'#E08A82']];
+    var html='<div style="display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px">';
+    comps.forEach(function(c){var w=c[1]/final*100; html+='<div title="'+c[0]+'" style="width:'+w+'%;background:'+c[2]+'"></div>';});
+    html+='</div><div style="display:flex;flex-wrap:wrap;gap:12px">';
+    comps.forEach(function(c){html+='<span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft)"><i style="width:11px;height:11px;border-radius:3px;background:'+c[2]+';display:inline-block"></i>'+c[0]+' <b style="font-family:var(--mono);color:var(--ink)">'+money(c[1],'$',2)+'</b></span>';});
+    html+='</div>';
+    $('esStack').innerHTML=html;
+  }
+  [base,ship,tar,mar,tax].forEach(function(s){s.addEventListener('input',up);}); up();
+}
+</script>
+</body>
+</html>
